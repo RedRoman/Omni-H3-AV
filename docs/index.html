@@ -4,445 +4,648 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Omni-H3-AV: Scaling Universal Audio-Video Restoration to Infinite Horizons</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a class="brand" href="#top">Omni-H3-AV</a>
-      <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#archival-video">Archival Video</a>
-        <a href="#long-horizon">Long-Horizon</a>
-        <a href="#modern-av">Modern AV</a>
-        <a href="#audio-lab">Audio Lab</a>
-        <a href="#visual-sliders">Visual Sliders</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#results">Results</a>
-        <a href="#bibtex">BibTeX</a>
+  <!-- Dark Editorial Masthead -->
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>Omni-H3-AV</span>
+      </a>
+      <nav class="masthead-nav" aria-label="Primary Navigation">
+        <a href="#motivation">Motivation</a>
+        <a href="#method">Method</a>
+        <a href="#archival">Archival</a>
+        <a href="#streaming">Streaming</a>
+        <a href="#modern">Modern AV</a>
+        <a href="#audio">Audio</a>
+        <a href="#release">Release</a>
       </nav>
     </div>
   </header>
 
-  <main id="top" class="container">
-    <!-- Hero -->
-    <section class="hero">
-      <span class="venue-tag">Technical Report &amp; Interactive Project Page</span>
-      <h1>Omni-H3-AV: Scaling Universal Audio-Video Restoration to Infinite Horizons</h1>
-      <div class="authors">
-        <a href="mailto:hzh813009547@gmail.com">Zihao He</a> &nbsp;&middot;&nbsp;
-        <a href="mailto:liusonghua@sjtu.edu.cn">Songhua Liu</a><sup>*</sup>
-      </div>
-      <div class="affil">School of Artificial Intelligence, Shanghai Jiao Tong University &nbsp;&middot;&nbsp; <sup>*</sup>Corresponding author</div>
-
-      <div class="pill-row">
-        <a class="pill-btn primary" href="https://github.com/RedRoman/Omni-H3-AV" target="_blank" rel="noopener">Code on GitHub</a>
-        <a class="pill-btn" href="#archival-video">Interactive Video Slider</a>
-        <a class="pill-btn" href="#audio-lab">6-System Audio Lab</a>
-        <a class="pill-btn" href="#architecture">Architecture</a>
-        <a class="pill-btn" href="#bibtex">BibTeX</a>
-      </div>
-
-      <div class="teaser-card">
-        <img src="media/images/teaser.jpg" alt="Omni-H3-AV Panoramic Audio-Video Restoration Teaser" />
-        <p class="caption">
-          <strong>One unified checkpoint across modern VSR, paired bilingual talkies, and century-old archival cinema.</strong>
-          (a) Neutral daylight white-balance and crisp bilingual EN+CJK subtitles. (b) Blind 4&times; VSR and archival nitrate scratch erasure.
-          (c) Flash-free 3&times;17 PhaseLock-NativeMask seam continuity (0.81&times; vs. 17.52&times; OmniVR).
-          (d) Dual-route 32 kHz audio cleansing with Music Guard harmonic preservation.
+  <main id="top">
+    <!-- Full-Bleed Dark Editorial Hero -->
+    <section class="hero-banner">
+      <video class="hero-ambient" id="heroAmbientVid" autoplay muted loop playsinline preload="metadata" src="media/videos/archival_dickson_1894_ours.mp4"></video>
+      <div class="hero-scrim"></div>
+      <div class="shell hero-copy">
+        <p class="hero-eyebrow">Shanghai Jiao Tong University &middot; Technical Report</p>
+        <h1>Omni-H3-AV</h1>
+        <p class="hero-subtitle">Scaling Universal Audio-Video Restoration to Infinite Horizons</p>
+        <p class="hero-authors">
+          <a href="mailto:hzh813009547@gmail.com">Zihao He</a> &nbsp;&middot;&nbsp;
+          <a href="mailto:liusonghua@sjtu.edu.cn">Songhua Liu</a><sup>*</sup>
         </p>
-      </div>
-
-      <div class="metrics-strip">
-        <div class="metric-card">
-          <div class="metric-val">-58.3% LPIPS</div>
-          <div class="metric-lbl">Normal-VSR-64</div>
-          <div class="metric-sub">0.1105 vs. 0.2650 PromptIR (28.21 dB)</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-val">13.6&times; Cleaner Seams</div>
-          <div class="metric-lbl">6,513 Archival Frames</div>
-          <div class="metric-sub">0.867&times; vs. 11.813&times; OmniVR chroma jump</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-val">0.960 Env. / 1.0 Pops</div>
-          <div class="metric-lbl">Dual-Route Music Guard</div>
-          <div class="metric-sub">Speech OVRL 1.858 &rarr; 2.904 (+Music safe)</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-val">Flat 54.99 GB</div>
-          <div class="metric-lbl">O(1) 180s Streaming</div>
-          <div class="metric-sub">5,400 frames (&sigma; = 0.037 GB, zero retraining)</div>
+        <p class="hero-affil">School of Artificial Intelligence, Shanghai Jiao Tong University &nbsp;&middot;&nbsp; <sup>*</sup>Corresponding author</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#archival">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            Interactive Demos
+          </a>
+          <a class="btn" href="https://github.com/RedRoman/Omni-H3-AV" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.38 7.86 10.9.58.11.79-.25.79-.55v-2.02c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.4-5.26 5.68.42.36.79 1.06.79 2.15v3.18c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            GitHub
+          </a>
+          <a class="btn" href="#release">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            BibTeX &amp; Code
+          </a>
         </div>
       </div>
+      <button class="hero-pause-btn" id="heroPauseBtn" type="button">Pause</button>
+    </section>
 
-      <div class="abstract-box">
-        <h2>Abstract</h2>
-        <p>
-          Unified audio-video restoration faces conflicting failure modes: modern multi-degradation footage suffers blurred typography and over-warmed whites, whereas century-old archival cinema suffers chunk-boundary color flashes and speech enhancers that erase musical accompaniment. Naive unification breaks because text classifier-free guidance drifts chromatically, long bidirectional attention exhausts accelerator memory, and unconstrained acoustic denoising treats violin or singing as structured noise. We present <strong>Omni-H3-AV</strong>, built on Open-H3 with decoupled visual and acoustic trajectories: a daylight-neutral visual LoRA trained with pixel-space white-balance, anti-clutter, and stroke guards pairs with an optional bounded 3D post-refiner, while a discriminative Band-Split GridNet front-end and partial-noise Audio DiT sit behind a semantically vetoed dual-route gate with tonal-notch music protection. Without long-video retraining, training-free 3&times;17 stride phase-locking and progressive per-row AdaLN masks sustain flat O(1) accelerator memory across minute-long horizons.
-        </p>
+    <!-- Panoramic Teaser on Warm Paper -->
+    <section class="teaser-band">
+      <div class="shell">
+        <figure class="hero-figure">
+          <img src="media/images/teaser.jpg" alt="Omni-H3-AV panoramic audio-video restoration teaser" />
+          <figcaption>
+            <strong>One unified checkpoint across modern multi-degradation footage and century-old archival sound cinema.</strong>
+            (a) Daylight-neutral white balance, rain/haze recovery, and sharp bilingual EN+CJK typography.
+            (b) Blind 4&times; VSR and archival vertical nitrate scratch removal.
+            (c) Training-free 3&times;17 PhaseLock-NativeMask removes 121-frame seam flashes (0.81&times; vs. 17.52&times; OmniVR) at flat O(1) memory.
+            (d) Semantically vetoed 32 kHz dual-route audio clears optical speech hiss (OVRL 1.66&rarr;3.01) while keeping solo violin harmonics intact (de-popped Env. 0.997).
+          </figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- Section 1: Archival Sound Film Split-Slider -->
-    <section id="archival-video" class="section">
-      <div class="section-header">
-        <h2>1. Interactive Archival Cinema Restoration (1894&ndash;1929)</h2>
-      </div>
-      <p class="section-sub">
-        Drag the vertical divider directly across the playing video to compare <strong>Original Archival LQ</strong> (left) against <strong>Omni-H3-AV</strong> (right). Toggle between restored and original wax/optical audio on sound films.
-      </p>
-
-      <div class="card">
-        <div class="tab-bar" id="archivalFilmTabs">
-          <button class="tab-btn active" data-film="dickson_1894">Dickson Sound Film (1894&ndash;1895)</button>
-          <button class="tab-btn" data-film="gus_visser_1925">Gus Visser &amp; His Singing Duck (1925)</button>
-          <button class="tab-btn" data-film="lambchops_1929">Burns &amp; Allen: Lambchops (1929)</button>
-          <button class="tab-btn" data-film="alice_1903">Alice in Wonderland (1903, Silent)</button>
-        </div>
-
-        <div class="compare-stage" id="archivalStage" style="--split: 50%;">
-          <video id="archivalLqVid" playsinline muted loop preload="auto"></video>
-          <div class="compare-overlay">
-            <video id="archivalOursVid" playsinline loop preload="auto"></video>
-          </div>
-          <div class="compare-divider"><div class="compare-handle">&#9664;&#9654;</div></div>
-          <span class="stage-badge left">Original Archival LQ</span>
-          <span class="stage-badge right">Omni-H3-AV (Ours)</span>
-        </div>
-        <audio id="archivalLqAudio" preload="auto"></audio>
-
-        <div class="control-bar">
-          <button class="ctrl-btn" id="archivalPlayBtn">Play</button>
-          <input class="seek-slider" id="archivalSeek" type="range" min="0" max="1000" value="0" aria-label="Seek archival video" />
-          <span class="time-code" id="archivalTime">0.0s / 0.0s</span>
-          <button class="ctrl-btn active" id="archivalAudOurs">Audio: Ours</button>
-          <button class="ctrl-btn" id="archivalAudLq">Audio: Original LQ</button>
-          <button class="ctrl-btn" id="archivalResetSplit">50 / 50</button>
-        </div>
-        <p class="caption" id="archivalNote"></p>
-      </div>
-    </section>
-
-    <!-- Section 2: Long-Horizon PhaseLock-NativeMask -->
-    <section id="long-horizon" class="section">
-      <div class="section-header">
-        <h2>2. Infinite-Horizon Streaming via 3&times;17 PhaseLock-NativeMask</h2>
-      </div>
-      <p class="section-sub">
-        Aligning chunk stride to Open-H3&rsquo;s 3D VAE 17-frame block period pairs zero encoder phase shift with progressive per-row AdaLN masks, a 7-frame flicker-immune median cut detector, and flat O(1) memory across 60 s and 180 s sequences.
-      </p>
-
-      <div class="card">
-        <h3>60-Second 5-Shot Multi-Film Continuous Restoration (1,440 Frames, Single Process)</h3>
-        <div class="three-way-hdr">
-          <div class="three-col-lbl">1. Original Archival LQ</div>
-          <div class="three-col-lbl">2. Naive Pixel Overlap</div>
-          <div class="three-col-lbl ours">3. Omni-H3-AV (PhaseLock-NativeMask)</div>
-        </div>
-        <video class="video-wide" id="long60sVideo" controls playsinline preload="metadata" src="media/videos/longvideo_60s_3way.mp4"></video>
-        <div class="tab-bar" style="margin-top: 12px; margin-bottom: 0;" id="shotJumpBar">
-          <button class="tab-btn active" data-sec="0.2">0:00 Shot 1: Alice (1903)</button>
-          <button class="tab-btn" data-sec="14.2">0:14 Shot 2: Dickson (1894)</button>
-          <button class="tab-btn" data-sec="28.2">0:28 Shot 3: Gus Visser (1925)</button>
-          <button class="tab-btn" data-sec="39.2">0:39 Shot 4: Lambchops (1929)</button>
-          <button class="tab-btn" data-sec="50.2">0:50 Shot 5: Finding His Voice (1929)</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>4-Way Training-Free Chunk Stitching Ablation</h3>
-        <div class="tab-bar" id="ablationVideoTabs">
-          <button class="tab-btn active" data-src="media/videos/ablation4_dickson_1894.mp4">Dickson (1894) &mdash; 0.80&times; Seam Jump</button>
-          <button class="tab-btn" data-src="media/videos/ablation4_lambchops_1929.mp4">Lambchops (1929) &mdash; 0.52&times; Seam Jump</button>
-        </div>
-        <video class="video-wide" id="ablationQuadVideo" controls playsinline loop preload="metadata" src="media/videos/ablation4_dickson_1894.mp4"></video>
-        <p class="caption">
-          Quadrants: Top-Left <em>Hard Chunk</em> (15.5&times;/18.6&times; flash), Top-Right <em>Naive Pixel Overlap</em> (blurry overlaps), Bottom-Left <em>PhaseLock + RePaint-Flow</em>, Bottom-Right <em>PhaseLock + NativeMask (Ours)</em>.
-        </p>
-      </div>
-    </section>
-
-    <!-- Section 3: Modern Paired Multilingual Joint AV -->
-    <section id="modern-av" class="section">
-      <div class="section-header">
-        <h2>3. Modern Multilingual Joint Audio-Video Restoration (OmniVRBench)</h2>
-      </div>
-      <p class="section-sub">
-        Switch live between <strong>Input LQ</strong>, public <strong>OmniVR (22B)</strong>, and <strong>Omni-H3-AV (Ours)</strong> at the exact same timestamp, or view synchronized side-by-side playback.
-      </p>
-
-      <div class="card">
-        <div class="tab-bar" id="modernClipTabs">
-          <button class="tab-btn active" data-clip="037">Clip 037 (English Close-Up Speech)</button>
-          <button class="tab-btn" data-clip="013">Clip 013 (Studio Dialogue &amp; Textures)</button>
-          <button class="tab-btn" data-clip="068">Clip 068 (Indoor Speech &amp; Background)</button>
-        </div>
-
-        <div class="tab-bar" id="modernModeTabs">
-          <button class="tab-btn active" data-mode="sbs">Synchronized Side-by-Side (Input LQ | Omni-H3-AV)</button>
-          <button class="tab-btn" data-mode="abc">Single-Player Live A/B/C Toggle</button>
-        </div>
-
-        <div id="modernSbsWrap" class="modern-grid">
-          <div class="modern-pane">
-            <span class="stage-badge left">Input Degraded LQ</span>
-            <video id="modernSbsLq" playsinline loop preload="metadata"></video>
-          </div>
-          <div class="modern-pane">
-            <span class="stage-badge right">Omni-H3-AV (Ours)</span>
-            <video id="modernSbsOurs" playsinline loop muted preload="metadata"></video>
+    <!-- Abstract Band -->
+    <section class="section band-warm">
+      <div class="shell">
+        <div class="abstract-grid">
+          <h2>Abstract</h2>
+          <div class="abstract-prose">
+            <p>
+              Unified audio-video restoration faces conflicting failure modes: modern multi-degradation footage suffers blurred typography and over-warmed whites, whereas century-old archival cinema suffers chunk-boundary color flashes and speech enhancers that erase musical accompaniment. Naive unification breaks because text classifier-free guidance drifts chromatically, long bidirectional attention exhausts accelerator memory, and unconstrained acoustic denoising treats violin or singing as structured noise.
+            </p>
+            <p>
+              We present <strong>Omni-H3-AV</strong>, built on Open-H3 with decoupled visual and acoustic trajectories: a daylight-neutral visual LoRA trained with pixel-space white-balance, anti-clutter, and stroke guards pairs with an optional bounded 3D post-refiner, while a discriminative speech front-end and partial-noise Audio DiT sit behind a semantically vetoed dual-route gate with tonal-notch music protection. Without long-video retraining, training-free 3&times;17 stride phase-locking and progressive per-row AdaLN masks sustain flat O(1) accelerator memory across minute-long horizons.
+            </p>
           </div>
         </div>
 
-        <div id="modernAbcWrap" style="display: none;">
-          <div class="tab-bar" id="modernArmBtns">
-            <button class="tab-btn" data-arm="lq">Input LQ</button>
-            <button class="tab-btn" data-arm="omnivr">OmniVR (22B)</button>
-            <button class="tab-btn ours active" data-arm="ours">Omni-H3-AV (Ours)</button>
+        <div class="result-summary">
+          <div class="result-context">
+            <h3>Unified restoration summary</h3>
+            <p>Single checkpoint evaluated across Normal-VSR-64, Holdout-57, 6,513 archival frames, and 180 s streaming.</p>
           </div>
-          <video class="video-wide" id="modernSingleVid" controls playsinline loop preload="metadata"></video>
-        </div>
-
-        <div class="control-bar" id="modernSbsControls">
-          <button class="ctrl-btn" id="modernPlayBtn">Play</button>
-          <input class="seek-slider" id="modernSeek" type="range" min="0" max="1000" value="0" aria-label="Seek modern AV" />
-          <span class="time-code" id="modernTime">0.0s / 2.8s</span>
-          <button class="ctrl-btn active" id="modernAudOurs">Audio: Ours</button>
-          <button class="ctrl-btn" id="modernAudLq">Audio: Input LQ</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 4: 6-System Audio Lab -->
-    <section id="audio-lab" class="section">
-      <div class="section-header">
-        <h2>4. 6-System 32 kHz Audio Restoration &amp; Music Guard Lab</h2>
-      </div>
-      <p class="section-sub">
-        Click any acoustic baseline card during playback to switch instantaneously at the same timestamp. Speech-only denoisers erase violin and singing (Env. &le; 0.27), whereas Omni-H3-AV&rsquo;s semantically vetoed gate preserves music (Env. 0.996&ndash;0.999) while cleaning dialogue to DNSMOS OVRL 3.01.
-      </p>
-
-      <div class="card">
-        <div class="tab-bar" id="audioTrackTabs">
-          <button class="tab-btn active" data-track="dickson_1894">Dickson (1894) Violin Solo &middot; Music Guard</button>
-          <button class="tab-btn" data-track="gus_visser_1925">Gus Visser (1925) Talkie &middot; Speech Route</button>
-          <button class="tab-btn" data-track="street_angel_1937">Street Angel (1937) Singing + Erhu &middot; Music Guard</button>
-        </div>
-
-        <div class="audio-sys-grid" id="audioSysGrid"></div>
-
-        <div class="control-bar">
-          <button class="ctrl-btn" id="audPlayBtn">Play Track</button>
-          <input class="seek-slider" id="audSeek" type="range" min="0" max="1000" value="0" aria-label="Seek audio track" />
-          <span class="time-code" id="audTime">0.0s / 12.0s</span>
-        </div>
-
-        <canvas class="spec-canvas" id="audioSpecCanvas" width="960" height="126"></canvas>
-        <audio id="audPlayer" crossorigin="anonymous" preload="auto"></audio>
-      </div>
-    </section>
-
-    <!-- Section 5: High-Resolution Visual Sliders -->
-    <section id="visual-sliders" class="section">
-      <div class="section-header">
-        <h2>5. High-Resolution Frame &amp; Subtitle Restoration Sliders</h2>
-      </div>
-      <p class="section-sub">
-        Compare nitrate scratch removal, neutral white balance, wildlife fur micro-texture, and bilingual EN+CJK subtitle legibility against competing video restorers and Ground Truth.
-      </p>
-
-      <div class="card">
-        <div class="tab-bar" id="imgSceneTabs"></div>
-        <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin-bottom: 12px;">
-          <div class="tab-bar" style="margin: 0;" id="imgLeftTabs"></div>
-          <div class="tab-bar" style="margin: 0;" id="imgRightTabs"></div>
-        </div>
-
-        <div class="compare-stage" id="imgStage" style="--split: 50%;">
-          <img id="imgLeft" alt="Left baseline comparison frame" />
-          <div class="compare-overlay">
-            <img id="imgRight" alt="Right restored comparison frame" />
+          <div class="metric-col">
+            <strong>58.3%</strong>
+            <span>Lower LPIPS on Normal-VSR-64 vs. PromptIR (0.1105 vs. 0.2650)</span>
           </div>
-          <div class="compare-divider"><div class="compare-handle">&#9664;&#9654;</div></div>
-          <span class="stage-badge left" id="imgLeftLabel">Input LQ</span>
-          <span class="stage-badge right" id="imgRightLabel">Omni-H3-AV (Ours)</span>
+          <div class="metric-col">
+            <strong>13.6&times;</strong>
+            <span>Smaller archival seam chroma jump vs. OmniVR (0.867&times; vs. 11.813&times;)</span>
+          </div>
+          <div class="metric-col">
+            <strong>54.99 GB</strong>
+            <span>Flat O(1) accelerator HBM across 180 s / 5,400 frames (&sigma; = 0.037 GB)</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 6: Architecture Figures -->
-    <section id="architecture" class="section">
-      <div class="section-header">
-        <h2>6. Method Architecture &amp; Scaling Diagnostics</h2>
-      </div>
-      <div class="card">
-        <div class="tab-bar" id="archTabs">
-          <button class="tab-btn active" data-img="media/images/overview_architecture.png">End-to-End Architecture</button>
-          <button class="tab-btn" data-img="media/images/av_mechanisms.png">Visual Guards &amp; Dual-Route Audio</button>
-          <button class="tab-btn" data-img="media/images/phaselock_mechanism.png">3&times;17 PhaseLock-NativeMask</button>
-          <button class="tab-btn" data-img="media/images/quant_streaming.png">Streaming &amp; Color-GT Audits</button>
-          <button class="tab-btn" data-img="media/images/quant_audio_pareto.png">Audio Dynamics &amp; OOD Routing</button>
+    <!-- Motivation Band -->
+    <section id="motivation" class="section band-paper">
+      <div class="shell">
+        <p class="section-label">Motivation</p>
+        <div class="section-head">
+          <h2>Why naive unification breaks</h2>
+          <p>Modern VSR, paired bilingual dialogue, and century-old archival reels pull a monolithic audiovisual denoiser in three mutually incompatible directions.</p>
         </div>
-        <div class="arch-stage">
-          <img id="archImg" src="media/images/overview_architecture.png" alt="Omni-H3-AV Architecture Diagram" />
-        </div>
-        <p class="caption" style="text-align: center;">Click any diagram to expand in high resolution.</p>
-      </div>
-    </section>
 
-    <!-- Section 7: Results Summary -->
-    <section id="results" class="section">
-      <div class="section-header">
-        <h2>7. Quantitative Benchmark Summary</h2>
-      </div>
-      <div class="card">
-        <h3>Real-World Multi-Degradation VSR &amp; Paired Holdout-57 Joint AV</h3>
-        <div class="tbl-wrap">
-          <table class="bench">
-            <thead>
-              <tr>
-                <th>Benchmark / Split</th>
-                <th>Metric Focus</th>
-                <th>Input LQ</th>
-                <th>PromptIR</th>
-                <th>InfVSR</th>
-                <th>OmniVR (22B)</th>
-                <th>Omni-H3-AV (S1 / Def.)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Normal-VSR-64 (8 Regimes)</td>
-                <td>PSNR &uarr; / LPIPS &darr;</td>
-                <td>26.79 / 0.3398</td>
-                <td>27.80 / 0.2650</td>
-                <td>24.89 / 0.2034</td>
-                <td>&mdash;</td>
-                <td><strong>28.21 / 0.1105</strong></td>
-              </tr>
-              <tr>
-                <td>OmniVRBench Holdout-57 (Visual)</td>
-                <td>LPIPS &darr; / MUSIQ &uarr; / White &darr;</td>
-                <td>0.7279 / 36.41 / 0.0254</td>
-                <td>&mdash;</td>
-                <td>&mdash;</td>
-                <td>0.3922 / 62.94 / 0.0646</td>
-                <td><strong>0.3685 / 68.66 / 0.0388</strong></td>
-              </tr>
-              <tr class="ours-row">
-                <td>OmniVRBench Full-71 (Audio)</td>
-                <td>OVRL &uarr; / SI-SDR &uarr; / STOI &uarr;</td>
-                <td>1.410 / +0.00 / 0.729</td>
-                <td>&mdash;</td>
-                <td>&mdash;</td>
-                <td>2.565 / -13.64 / 0.682</td>
-                <td><strong>2.778 / +1.07 / 0.705</strong></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>Archival Sound Cinema (6,513 Frames, 1894&ndash;1937)</h3>
-        <div class="tbl-wrap">
-          <table class="bench">
-            <thead>
-              <tr>
-                <th>Method</th>
-                <th>CLIP-IQA &uarr;</th>
-                <th>Seam &Delta;C<sub>b</sub>C<sub>r</sub> &darr;</th>
-                <th>Global Drift &darr;</th>
-                <th>Speech-4 OVRL &uarr;</th>
-                <th>Music-3 Env. &uarr;</th>
-                <th>Music Pops &darr;</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Input LQ</td>
-                <td>0.3196</td>
-                <td>1.000&times;</td>
-                <td>0.0002</td>
-                <td>1.858</td>
-                <td>1.000</td>
-                <td>10.7</td>
-              </tr>
-              <tr>
-                <td>DeepFilterNet3 (Audio)</td>
-                <td>&mdash;</td>
-                <td>&mdash;</td>
-                <td>&mdash;</td>
-                <td>2.720</td>
-                <td>0.162</td>
-                <td>20.3</td>
-              </tr>
-              <tr>
-                <td>VoiceFixer (Audio)</td>
-                <td>&mdash;</td>
-                <td>&mdash;</td>
-                <td>&mdash;</td>
-                <td>2.728</td>
-                <td>0.089</td>
-                <td>11.7</td>
-              </tr>
-              <tr>
-                <td>SeedVR2-7B + DDColor</td>
-                <td>0.2854</td>
-                <td>0.963&times;</td>
-                <td>0.0201</td>
-                <td>&mdash;</td>
-                <td>&mdash;</td>
-                <td>&mdash;</td>
-              </tr>
-              <tr>
-                <td>OmniVR (22B)</td>
-                <td>0.3309</td>
-                <td>11.813&times;</td>
-                <td>0.0108</td>
-                <td>2.197</td>
-                <td>0.654</td>
-                <td>43.3</td>
-              </tr>
-              <tr class="ours-row">
-                <td>Omni-H3-AV (Ours)</td>
-                <td>0.5667</td>
-                <td>0.867&times;</td>
-                <td>0.0059</td>
-                <td>2.904</td>
-                <td>0.960</td>
-                <td>1.0</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="spec-grid">
+          <div class="spec-item">
+            <span class="spec-num">01 &middot; Photometric &amp; Text Drift</span>
+            <h3>CFG warmth &amp; stroke collapse</h3>
+            <p>High classifier-free guidance tints white garments amber, bleeds color into monochrome ink, etches spurious texture on smooth skin, and garbles dense CJK/Latin subtitles.</p>
+          </div>
+          <div class="spec-item">
+            <span class="spec-num">02 &middot; Finite Attention Horizons</span>
+            <h3>OOM past 140 frames &amp; seam flashes</h3>
+            <p>Full-sequence 3D DiTs exhaust 64 GB memory beyond 6 seconds, while unaligned sliding windows misalign the 17-frame causal VAE period and trigger severe boundary hue flips.</p>
+          </div>
+          <div class="spec-item">
+            <span class="spec-num">03 &middot; Acoustic Regime Conflict</span>
+            <h3>Speech enhancers erase music</h3>
+            <p>Models trained to suppress non-speech energy mistake 1894 wax-cylinder violin or 1937 operatic singing for structured noise, collapsing musical envelopes below 0.17.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- BibTeX -->
-    <section id="bibtex" class="section">
-      <div class="section-header">
-        <h2>BibTeX Citation</h2>
+    <!-- Method Band -->
+    <section id="method" class="section band-white">
+      <div class="shell">
+        <p class="section-label">Method</p>
+        <div class="section-head">
+          <h2>Decoupled guards &amp; training-free phase-locking</h2>
+          <p>Three orthogonal mechanisms resolve chromatic drift, long-horizon memory scaling, and acoustic regime conflict without retraining on long videos.</p>
+        </div>
+
+        <div class="demo-frame">
+          <div class="switch-bar">
+            <div class="switch-group" id="archTabs">
+              <button class="seg-btn active" type="button" data-img="media/images/overview_architecture.png">Overview</button>
+              <button class="seg-btn" type="button" data-img="media/images/av_mechanisms.png">Visual &amp; Audio Guards</button>
+              <button class="seg-btn" type="button" data-img="media/images/phaselock_mechanism.png">3&times;17 PhaseLock</button>
+              <button class="seg-btn" type="button" data-img="media/images/quant_streaming.png">Streaming &amp; Color-GT</button>
+              <button class="seg-btn" type="button" data-img="media/images/quant_audio_pareto.png">Audio Pareto &amp; Routing</button>
+            </div>
+            <span class="case-meta">Click figure to enlarge</span>
+          </div>
+          <div class="arch-stage">
+            <img id="archImg" src="media/images/overview_architecture.png" alt="Omni-H3-AV architecture diagram" />
+          </div>
+        </div>
+
+        <div class="spec-grid">
+          <div class="spec-item">
+            <span class="spec-num">Stage I &middot; Visual Trajectory</span>
+            <h3>Daylight-neutral LoRA + bounded 3D refiner</h3>
+            <p>Rank-128 Flow-Matching LoRA at unit guidance (CFG = 1.0) supervised with clean-white chroma neutrality, smooth-region excess-gradient hinge, and 8&times; bilingual stroke masks, paired with an optional 0.47M post-refiner clamped to |&Delta;I| &le; 0.25.</p>
+          </div>
+          <div class="spec-item">
+            <span class="spec-num">Stage II &middot; Long-Horizon Video</span>
+            <h3>3&times;17 stride locking &amp; progressive AdaLN</h3>
+            <p>Locks chunk stride to 51 frames (3&times;17 VAE period), pinning 5 carried prefix tokens, ramping 2 transition tokens [0.35, 0.70] under shared overlap noise, and resetting cleanly via a flicker-immune 7-frame median cut detector.</p>
+          </div>
+          <div class="spec-item">
+            <span class="spec-num">Stage III &middot; 32 kHz Audio</span>
+            <h3>Semantically vetoed dual-route restoration</h3>
+            <p>Pairs a 24-band BS-GridNet front-end and partial-noise Audio DiT (&sigma;<sub>start</sub> &isin; [0.40, 0.75]) with a physical-consistency + frozen AST music veto gate that routes violin, singing, and ambience to a tonal-notch de-popped Music Guard.</p>
+          </div>
+        </div>
       </div>
-      <div class="card bib-wrap">
-        <button class="copy-btn" id="copyBibBtn">Copy BibTeX</button>
-        <pre class="bib-pre" id="bibText">@article{he2026omnih3av,
+    </section>
+
+    <!-- Archival Cinema Interactive Band -->
+    <section id="archival" class="section band-cool">
+      <div class="shell">
+        <p class="section-label">Archival Cinema</p>
+        <div class="section-head">
+          <h2>Century-old sound films <span class="section-type">1894&ndash;1929</span></h2>
+          <p>Select a historical reel from the scene rail and drag across the playing frame to compare raw archival scans directly against Omni-H3-AV. Switch soundtracks live between restored and original audio.</p>
+        </div>
+
+        <div class="demo-frame">
+          <div class="rail-layout">
+            <div class="scene-rail" id="archivalFilmRail">
+              <div class="rail-title">Select Film</div>
+              <button class="rail-btn active" type="button" data-film="dickson_1894">
+                Dickson Sound Film
+                <small>1894&ndash;1895 &middot; Violin</small>
+              </button>
+              <button class="rail-btn" type="button" data-film="gus_visser_1925">
+                Gus Visser
+                <small>1925 &middot; Early Talkie</small>
+              </button>
+              <button class="rail-btn" type="button" data-film="lambchops_1929">
+                Lambchops
+                <small>1929 &middot; Stage Dialogue</small>
+              </button>
+              <button class="rail-btn" type="button" data-film="alice_1903">
+                Alice in Wonderland
+                <small>1903 &middot; Silent Nitrate</small>
+              </button>
+            </div>
+
+            <div>
+              <div class="case-header">
+                <h3 class="case-title" id="archivalTitle">Dickson Experimental Sound Film (1894&ndash;1895)</h3>
+                <span class="case-meta" id="archivalTag">Music Guard &middot; Wax Cylinder</span>
+              </div>
+
+              <div class="compare-stage" id="archivalStage" style="--split: 50%;">
+                <video id="archivalLqVid" playsinline muted loop preload="auto"></video>
+                <div class="compare-overlay">
+                  <video id="archivalOursVid" playsinline loop preload="auto"></video>
+                </div>
+                <div class="compare-divider"><div class="compare-handle">&#9664;&#9654;</div></div>
+                <span class="stage-tag left">Original Archival LQ</span>
+                <span class="stage-tag right">Omni-H3-AV (Ours)</span>
+              </div>
+              <audio id="archivalLqAudio" preload="auto"></audio>
+
+              <div class="control-strip">
+                <button class="seg-btn active" id="archivalPlayBtn" type="button">Play</button>
+                <input class="seek-input" id="archivalSeek" type="range" min="0" max="1000" value="0" aria-label="Seek archival video" />
+                <span class="time-readout" id="archivalTime">0.0s / 0.0s</span>
+                <button class="seg-btn active" id="archivalAudOurs" type="button">Audio: Ours</button>
+                <button class="seg-btn" id="archivalAudLq" type="button">Audio: Original LQ</button>
+                <button class="seg-btn" id="archivalResetSplit" type="button">50 / 50</button>
+              </div>
+
+              <div class="case-score" id="archivalNote"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-summary">
+          <div class="result-context">
+            <h3>Archival-7 visual &amp; audio</h3>
+            <p>Evaluated across 6,513 real historical frames (1894&ndash;1937) against monochrome VSR, colorization cascades, and public OmniVR.</p>
+          </div>
+          <div class="metric-col">
+            <strong>0.5667</strong>
+            <span>Mean CLIP-IQA (+71.3% over OmniVR, 7/7 film wins)</span>
+          </div>
+          <div class="metric-col">
+            <strong>0.867&times;</strong>
+            <span>Mean seam &Delta;C<sub>b</sub>C<sub>r</sub> ratio (vs. 11.813&times; OmniVR)</span>
+          </div>
+          <div class="metric-col">
+            <strong>2.904</strong>
+            <span>Speech-4 DNSMOS OVRL (vs. 1.858 LQ / 2.197 OmniVR)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Long-Horizon Streaming Band -->
+    <section id="streaming" class="section band-paper">
+      <div class="shell">
+        <p class="section-label">Long-Horizon Streaming</p>
+        <div class="section-head">
+          <h2>Infinite-horizon phase-locking <span class="section-type">O(1) HBM</span></h2>
+          <p>Switch between our continuous 60-second five-shot archival showcase and controlled 4-way training-free stitching ablations under identical weights.</p>
+        </div>
+
+        <div class="demo-frame">
+          <div class="switch-bar">
+            <div class="switch-group" id="streamModeTabs">
+              <button class="seg-btn active" type="button" data-panel="reel60">60-Second 5-Shot Continuous Reel</button>
+              <button class="seg-btn" type="button" data-panel="ablation4">4-Way Chunk Stitching Ablation</button>
+            </div>
+            <span class="case-meta">3&times;17 VAE Period &middot; Zero Retraining</span>
+          </div>
+
+          <div id="panelReel60">
+            <div class="three-way-bar">
+              <div class="three-way-lbl">1. Original Archival LQ</div>
+              <div class="three-way-lbl">2. Naive Pixel Overlap</div>
+              <div class="three-way-lbl ours">3. Omni-H3-AV (PhaseLock-NativeMask)</div>
+            </div>
+            <video class="video-player" id="long60sVideo" controls playsinline preload="metadata" src="media/videos/longvideo_60s_3way.mp4"></video>
+            <div class="switch-group" style="margin-top: 12px;" id="shotJumpBar">
+              <button class="seg-btn active" type="button" data-sec="0.2">0:00 Alice (1903)</button>
+              <button class="seg-btn" type="button" data-sec="14.2">0:14 Dickson (1894)</button>
+              <button class="seg-btn" type="button" data-sec="28.2">0:28 Gus Visser (1925)</button>
+              <button class="seg-btn" type="button" data-sec="39.2">0:39 Lambchops (1929)</button>
+              <button class="seg-btn" type="button" data-sec="50.2">0:50 Finding His Voice (1929)</button>
+            </div>
+            <div class="case-score">
+              <strong>Single-process 1,440-frame streaming:</strong> Automatic 7-frame median cut detection resets prefix state cleanly across four hard shot cuts while maintaining strictly flat HBM and flash-free pans inside every shot.
+            </div>
+          </div>
+
+          <div id="panelAblation4" style="display: none;">
+            <div class="switch-group" style="margin-bottom: 12px;" id="ablationVideoTabs">
+              <button class="seg-btn active" type="button" data-src="media/videos/ablation4_dickson_1894.mp4">Dickson (1894) &middot; 0.80&times; Seam Ratio</button>
+              <button class="seg-btn" type="button" data-src="media/videos/ablation4_lambchops_1929.mp4">Lambchops (1929) &middot; 0.52&times; Seam Ratio</button>
+            </div>
+            <video class="video-player" id="ablationQuadVideo" controls playsinline loop preload="metadata" src="media/videos/ablation4_dickson_1894.mp4"></video>
+            <div class="case-score">
+              <strong>Same weights, four stitching strategies:</strong> Hard Chunk flashes 15.5&times;&ndash;18.6&times; at boundaries; Naive Pixel Overlap softens seams (0.72/0.84 sharpness); RePaint-Flow drifts chromatically; PhaseLock-NativeMask locks bronze &amp; skin tones at 0.80&times;/0.52&times;.
+            </div>
+          </div>
+        </div>
+
+        <div class="result-summary">
+          <div class="result-context">
+            <h3>Controlled Color-GT &amp; 180 s audit</h3>
+            <p>Identical restoration weights across 10 independent videos (10/10 vs. raw Bin7, sign test p = 0.002) and 106-chunk 3-minute runs.</p>
+          </div>
+          <div class="metric-col">
+            <strong>1.45</strong>
+            <span>8&times;8 overlap chroma peak on Color-GT (vs. 2.52 Bin7+5f / 3.57 Cont-39f+5f)</span>
+          </div>
+          <div class="metric-col">
+            <strong>3.64&times;</strong>
+            <span>Lower shot re-entry Lab &Delta;E with ShotMem (8.26 &rarr; 2.27, 4/4 matches)</span>
+          </div>
+          <div class="metric-col">
+            <strong>10 / 10</strong>
+            <span>Independent-film wins vs. raw binary prefix carry across Archival-4 + Color-GT-6</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modern Paired AV & High-Res Sliders Band -->
+    <section id="modern" class="section band-white">
+      <div class="shell">
+        <p class="section-label">Modern &amp; Archival Comparisons</p>
+        <div class="section-head">
+          <h2>Paired multilingual AV &amp; frame fidelity</h2>
+          <p>Inspect synchronized multilingual speech clips side-by-side or via live timestamp-locked A/B/C switching, and examine high-resolution before/after frame crops.</p>
+        </div>
+
+        <div class="demo-frame">
+          <div class="switch-bar">
+            <div class="switch-group" id="modernMainTabs">
+              <button class="seg-btn active" type="button" data-panel="modernAvPanel">Paired Multilingual Joint AV</button>
+              <button class="seg-btn" type="button" data-panel="frameSliderPanel">High-Res Frame &amp; Subtitle Sliders</button>
+            </div>
+            <span class="case-meta">OmniVRBench &amp; Historical Scans</span>
+          </div>
+
+          <!-- Sub-panel A: Modern Joint AV -->
+          <div id="modernAvPanel">
+            <div class="switch-bar" style="border-bottom: none; padding-bottom: 0; margin-bottom: 14px;">
+              <div class="switch-group" id="modernClipTabs">
+                <button class="seg-btn active" type="button" data-clip="037">Clip 037 &middot; Close-Up English Speech</button>
+                <button class="seg-btn" type="button" data-clip="013">Clip 013 &middot; Studio Dialogue &amp; Fabric</button>
+                <button class="seg-btn" type="button" data-clip="068">Clip 068 &middot; Indoor Speech &amp; Background</button>
+              </div>
+              <div class="switch-group" id="modernModeTabs">
+                <button class="seg-btn active" type="button" data-mode="sbs">Side-by-Side</button>
+                <button class="seg-btn" type="button" data-mode="abc">Live A/B/C Switch</button>
+              </div>
+            </div>
+
+            <div id="modernSbsWrap" class="dual-grid">
+              <div class="video-cell">
+                <div class="video-cell-label">Input Degraded LQ</div>
+                <video class="video-player" id="modernSbsLq" playsinline loop preload="metadata"></video>
+              </div>
+              <div class="video-cell">
+                <div class="video-cell-label">Omni-H3-AV (Ours)</div>
+                <video class="video-player" id="modernSbsOurs" playsinline loop muted preload="metadata"></video>
+              </div>
+            </div>
+
+            <div id="modernAbcWrap" style="display: none;">
+              <div class="switch-group" style="margin-bottom: 10px;" id="modernArmBtns">
+                <button class="seg-btn" type="button" data-arm="lq">Input LQ</button>
+                <button class="seg-btn" type="button" data-arm="omnivr">OmniVR (22B)</button>
+                <button class="seg-btn active" type="button" data-arm="ours">Omni-H3-AV (Ours)</button>
+              </div>
+              <video class="video-player" id="modernSingleVid" controls playsinline loop preload="metadata"></video>
+            </div>
+
+            <div class="control-strip" id="modernSbsControls">
+              <button class="seg-btn active" id="modernPlayBtn" type="button">Play</button>
+              <input class="seek-input" id="modernSeek" type="range" min="0" max="1000" value="0" aria-label="Seek modern AV" />
+              <span class="time-readout" id="modernTime">0.0s / 2.8s</span>
+              <button class="seg-btn active" id="modernAudOurs" type="button">Audio: Ours</button>
+              <button class="seg-btn" id="modernAudLq" type="button">Audio: Input LQ</button>
+            </div>
+          </div>
+
+          <!-- Sub-panel B: High-Res Visual Sliders -->
+          <div id="frameSliderPanel" style="display: none;">
+            <div class="rail-layout">
+              <div class="scene-rail" id="imgSceneRail">
+                <div class="rail-title">Select Scene</div>
+              </div>
+              <div>
+                <div class="switch-bar" style="padding-bottom: 10px; margin-bottom: 12px;">
+                  <div class="switch-group" id="imgLeftTabs"></div>
+                  <div class="switch-group" id="imgRightTabs"></div>
+                </div>
+                <div class="compare-stage" id="imgStage" style="--split: 50%;">
+                  <img id="imgLeft" alt="Left baseline comparison frame" />
+                  <div class="compare-overlay">
+                    <img id="imgRight" alt="Right restored comparison frame" />
+                  </div>
+                  <div class="compare-divider"><div class="compare-handle">&#9664;&#9654;</div></div>
+                  <span class="stage-tag left" id="imgLeftLabel">Input LQ</span>
+                  <span class="stage-tag right" id="imgRightLabel">Omni-H3-AV (Ours)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clean Minimalist Booktabs Tables -->
+        <div class="tbl-block">
+          <p class="tbl-caption">Table 1. Real-world multi-degradation VSR (Normal-VSR-64) and frozen Holdout-57 / Full-71 OmniVRBench comparison.</p>
+          <div class="tbl-wrap">
+            <table class="bench">
+              <thead>
+                <tr>
+                  <th>Benchmark / Split</th>
+                  <th>Metrics</th>
+                  <th>Input LQ</th>
+                  <th>PromptIR</th>
+                  <th>InfVSR</th>
+                  <th>OmniVR (22B)</th>
+                  <th>Omni-H3-AV (S1 / Default)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Normal-VSR-64 (8 Regimes)</td>
+                  <td>PSNR &uarr; / LPIPS &darr;</td>
+                  <td>26.79 / 0.3398</td>
+                  <td>27.80 / 0.2650</td>
+                  <td>24.89 / 0.2034</td>
+                  <td>&mdash;</td>
+                  <td><strong>28.21 / 0.1105</strong></td>
+                </tr>
+                <tr>
+                  <td>OmniVRBench Holdout-57 (Visual)</td>
+                  <td>LPIPS &darr; / MUSIQ &uarr; / White &darr;</td>
+                  <td>0.7279 / 36.41 / 0.0254</td>
+                  <td>&mdash;</td>
+                  <td>&mdash;</td>
+                  <td>0.3922 / 62.94 / 0.0646</td>
+                  <td><strong>0.3685 / 68.66 / 0.0388</strong></td>
+                </tr>
+                <tr class="ours-row">
+                  <td>OmniVRBench Full-71 (Audio)</td>
+                  <td>OVRL &uarr; / SI-SDR &uarr; / STOI &uarr;</td>
+                  <td>1.410 / +0.00 / 0.729</td>
+                  <td>&mdash;</td>
+                  <td>&mdash;</td>
+                  <td>2.565 / &minus;13.64 / 0.682</td>
+                  <td><strong>2.778 / +1.07 / 0.705</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-System Audio Restoration Lab Band -->
+    <section id="audio" class="section band-cool">
+      <div class="shell">
+        <p class="section-label">Dual-Route Audio</p>
+        <div class="section-head">
+          <h2>Dialogue clarity, music intact <span class="section-type">32 kHz</span></h2>
+          <p>Press play once and click any of the six acoustic systems mid-playback to switch seamlessly at the exact same timestamp and hear how Music Guard prevents instrumental collapse.</p>
+        </div>
+
+        <div class="demo-frame">
+          <div class="rail-layout">
+            <div class="scene-rail" id="audioTrackRail">
+              <div class="rail-title">Select Track</div>
+              <button class="rail-btn active" type="button" data-track="dickson_1894">
+                Dickson (1894)
+                <small>Violin Solo &middot; Music Guard</small>
+              </button>
+              <button class="rail-btn" type="button" data-track="gus_visser_1925">
+                Gus Visser (1925)
+                <small>Talkie &middot; Speech Route</small>
+              </button>
+              <button class="rail-btn" type="button" data-track="street_angel_1937">
+                Street Angel (1937)
+                <small>Singing + Erhu &middot; Music Guard</small>
+              </button>
+            </div>
+
+            <div>
+              <div class="case-header">
+                <h3 class="case-title" id="audTrackTitle">Dickson (1894) &mdash; Solo Violin</h3>
+                <span class="case-meta" id="audTrackRoute">Routed to Music Guard</span>
+              </div>
+
+              <div class="audio-sys-grid" id="audioSysGrid"></div>
+
+              <div class="control-strip">
+                <button class="seg-btn active" id="audPlayBtn" type="button">Play Track</button>
+                <input class="seek-input" id="audSeek" type="range" min="0" max="1000" value="0" aria-label="Seek audio track" />
+                <span class="time-readout" id="audTime">0.0s / 12.0s</span>
+              </div>
+
+              <canvas class="spec-canvas" id="audioSpecCanvas" width="900" height="118"></canvas>
+              <audio id="audPlayer" crossorigin="anonymous" preload="auto"></audio>
+
+              <div class="case-score" id="audTrackNote"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tbl-block">
+          <p class="tbl-caption">Table 2. Six-system acoustic benchmark across all seven archival sound films (1894&ndash;1937).</p>
+          <div class="tbl-wrap">
+            <table class="bench">
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>Audio Route</th>
+                  <th>Speech-4 OVRL &uarr;</th>
+                  <th>Speech-4 Env. &uarr;</th>
+                  <th>Music-3 Env. &uarr;</th>
+                  <th>Music-3 Pops &darr;</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Input Archival LQ</td>
+                  <td>Raw Optical / Wax</td>
+                  <td>1.858</td>
+                  <td>1.000</td>
+                  <td>1.000</td>
+                  <td>10.7</td>
+                </tr>
+                <tr>
+                  <td>Demucs-DNS64</td>
+                  <td>Speech-Only</td>
+                  <td>2.593</td>
+                  <td>0.947</td>
+                  <td>0.117</td>
+                  <td>157.0</td>
+                </tr>
+                <tr>
+                  <td>DeepFilterNet3</td>
+                  <td>Speech-Only</td>
+                  <td>2.720</td>
+                  <td>0.886</td>
+                  <td>0.162</td>
+                  <td>20.3</td>
+                </tr>
+                <tr>
+                  <td>VoiceFixer</td>
+                  <td>Speech-Only</td>
+                  <td>2.728</td>
+                  <td>0.831</td>
+                  <td>0.089</td>
+                  <td>11.7</td>
+                </tr>
+                <tr>
+                  <td>OmniVR +HP200</td>
+                  <td>Joint AV (+HP)</td>
+                  <td>2.197</td>
+                  <td>0.793</td>
+                  <td>0.654</td>
+                  <td>43.3</td>
+                </tr>
+                <tr class="ours-row">
+                  <td>Omni-H3-AV (Unified)</td>
+                  <td>Dual-Route (AST Veto)</td>
+                  <td>2.904</td>
+                  <td>0.836</td>
+                  <td>0.960</td>
+                  <td>1.0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dark Release, BibTeX & Footer Band -->
+    <section id="release" class="release-band">
+      <div class="shell">
+        <p class="section-label">Release</p>
+        <div class="section-head">
+          <h2>Code, benchmarks &amp; citation</h2>
+          <p>Modular Python package with pure-CPU Music Guard DSP, 3&times;17 PhaseLock planning, unit tests, and sanitized benchmark ledgers.</p>
+        </div>
+
+        <div class="release-links">
+          <div class="release-col">
+            <h3>Open-Source Repository</h3>
+            <p>Modular <code>omni_h3_av</code> package, CLI tools, reference trainers, and 12 CPU unit tests.</p>
+            <a href="https://github.com/RedRoman/Omni-H3-AV" target="_blank" rel="noopener">github.com/RedRoman/Omni-H3-AV &rarr;</a>
+          </div>
+          <div class="release-col">
+            <h3>Weights &amp; Checksums</h3>
+            <p>Adapter release manifest and safetensors payload integrity verification instructions.</p>
+            <a href="https://github.com/RedRoman/Omni-H3-AV/tree/main/weights" target="_blank" rel="noopener">View weights/README.md &rarr;</a>
+          </div>
+          <div class="release-col">
+            <h3>Contact Authors</h3>
+            <p>School of Artificial Intelligence, Shanghai Jiao Tong University.</p>
+            <a href="mailto:hzh813009547@gmail.com">hzh813009547@gmail.com</a> &nbsp;&middot;&nbsp;
+            <a href="mailto:liusonghua@sjtu.edu.cn">liusonghua@sjtu.edu.cn</a>
+          </div>
+        </div>
+
+        <div class="bib-box">
+          <p class="bib-label">BibTeX</p>
+          <button class="copy-btn" id="copyBibBtn" type="button">Copy</button>
+          <pre class="bib-pre" id="bibText">@article{he2026omnih3av,
   title   = {Omni-H3-AV: Scaling Universal Audio-Video Restoration to Infinite Horizons},
   author  = {He, Zihao and Liu, Songhua},
   journal = {arXiv preprint},
   year    = {2026}
 }</pre>
+        </div>
+
+        <footer class="site-footer">
+          <span>Omni-H3-AV &middot; Zihao He, Songhua Liu &middot; Shanghai Jiao Tong University</span>
+          <span><a href="https://github.com/RedRoman/Omni-H3-AV/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></span>
+        </footer>
       </div>
     </section>
   </main>
 
   <div class="modal" id="imgModal" aria-hidden="true">
-    <img id="modalImg" alt="Expanded architecture diagram" />
+    <img id="modalImg" alt="Expanded technical diagram" />
   </div>
-
-  <footer class="footer container">
-    Omni-H3-AV &middot; School of Artificial Intelligence, Shanghai Jiao Tong University &middot; MIT License
-  </footer>
 
   <script src="app.js"></script>
 </body>
