@@ -1,0 +1,24 @@
+{
+  "benchmark": "Long-Horizon-PhaseLock-Ablation",
+  "four_arm_stitching": {
+    "Hard_Cut": {"iqa_dickson": 0.45, "iqa_lambchops": 0.69, "seam_cbcr_dickson": 15.5, "seam_cbcr_lambchops": 18.6, "sharp_dickson": 1.09, "sharp_lambchops": 1.13},
+    "Pixel_Blend": {"iqa_dickson": 0.45, "iqa_lambchops": 0.68, "seam_cbcr_dickson": 2.63, "seam_cbcr_lambchops": 1.83, "sharp_dickson": 0.72, "sharp_lambchops": 0.84},
+    "LatentFlow": {"iqa_dickson": 0.43, "iqa_lambchops": 0.69, "seam_cbcr_dickson": 0.85, "seam_cbcr_lambchops": 0.96, "sharp_dickson": 0.90, "sharp_lambchops": 1.00},
+    "PhaseLock_NativeMask": {"iqa_dickson": 0.48, "iqa_lambchops": 0.73, "seam_cbcr_dickson": 0.80, "seam_cbcr_lambchops": 0.52, "sharp_dickson": 0.90, "sharp_lambchops": 1.01}
+  },
+  "color_gt_n6": {
+    "Bin7_Raw_5.31sf": {"cstar": 6.01, "ovpk_8x8": 2.55, "obj_gt_de": 30.11},
+    "Bin7_5f_5.29sf": {"cstar": 6.01, "ovpk_8x8": 2.52, "obj_gt_de": 30.11},
+    "Bin5_5f_5.29sf": {"cstar": 6.25, "ovpk_8x8": 2.70, "obj_gt_de": 30.02},
+    "Cont39f_5f_7.06sf": {"cstar": 7.26, "ovpk_8x8": 3.57, "obj_gt_de": 29.15},
+    "Latent_Clamp_5.24sf": {"cstar": 3.40, "ovpk_8x8": 0.68, "obj_gt_de": 32.84},
+    "PhaseLock_5.31sf": {"cstar": 5.47, "ovpk_8x8": 1.45, "obj_gt_de": 30.45}
+  },
+  "horizon_180s_5400f": {
+    "flat_hbm_gb": 54.99,
+    "hbm_std_gb": 0.037,
+    "shotmem_reentry_de_raw": 8.26,
+    "shotmem_reentry_de_locked": 2.27,
+    "shotmem_match_rate": "4/4"
+  }
+}

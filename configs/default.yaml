@@ -1,0 +1,65 @@
+# Omni-H3-AV Default Configuration
+model:
+  backbone: "Open-H3"
+  video_steps: 28
+  audio_steps: 24
+  cfg_scale: 1.0
+  time_shift: 12.0
+
+visual:
+  lora_rank: 128
+  refiner_3d:
+    enabled: false  # Stage-1 LoRA only is the fidelity-first default; enable with alpha=0.35 for optional sharpening
+    lat_channels: 24
+    base_channels: 64
+    num_blocks: 6
+    max_delta: 0.25
+    alpha: 0.35
+
+streaming:
+  window_frames: 73
+  stride_frames: 51          # Exact 3 * 17 temporal 3D VAE phase-lock period
+  overlap_frames: 22         # 7 latent tokens at overlap boundary
+  clip_unit_frames: 17       # Native Open-H3 VAE clip_length
+  overlap_tokens: 7
+  pin_tokens: 5              # Pinned prefix tokens (m_t = 0.0)
+  ramp_tokens: 2             # Progressive AdaLN ramp tokens [0.35, 0.70]
+  pixel_feather_frames: 5    # Interior [12:17] linear cross-fade absorbing non-causal decoder coupling
+  scene_cut:
+    min_shot_len: 24
+    median_window: 7
+    luma_thresh: 26.0
+    hsv_thresh: 0.26
+  shot_memory:
+    enabled: true
+    chroma_match_thresh: 3.0
+
+audio:
+  sample_rate: 32000
+  bs_gridnet:
+    num_bands: 24
+    d_model: 320
+    num_blocks: 8
+    num_heads: 8
+    n_fft: 1024
+    hop_length: 256
+  audio_dit:
+    sigma_start_min: 0.40
+    sigma_start_max: 0.75
+    latent_rate_hz: 40
+    window_tokens: 110
+    stride_tokens: 85
+    pin_tokens: 17
+    ramp_tokens: 8
+    vocoder_rf_margin_tokens: 16
+  dual_route_gate:
+    rho_env_min: 0.45
+    rms_ratio_min: 0.45
+    sig_s1_min: 2.20
+    ast_music_veto_prob: 0.20
+    ast_speech_share_min: 0.40
+  music_guard:
+    dc_highpass_hz: 28.0
+    optical_highpass_hz: 95.0
+    harm_density_lo: 0.68
+    harm_density_hi: 0.80

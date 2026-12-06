@@ -1,0 +1,17 @@
+{
+  "benchmark": "Archival-7-Sound-Films-1894-1937",
+  "systems": {
+    "Input_LQ": {"speech4_ovrl": 1.858, "speech4_env": 1.000, "music3_env": 1.000, "music3_pops": 10.7, "all7_ovrl": 1.528},
+    "Demucs_DNS64": {"speech4_ovrl": 2.593, "speech4_env": 0.947, "music3_env": 0.117, "music3_pops": 157.0, "all7_ovrl": 2.096},
+    "DeepFilterNet3": {"speech4_ovrl": 2.720, "speech4_env": 0.886, "music3_env": 0.162, "music3_pops": 20.3, "all7_ovrl": 2.286},
+    "VoiceFixer": {"speech4_ovrl": 2.728, "speech4_env": 0.831, "music3_env": 0.089, "music3_pops": 11.7, "all7_ovrl": 2.172},
+    "OmniVR_Raw": {"speech4_ovrl": 2.054, "speech4_env": 0.808, "music3_env": 0.656, "music3_pops": 11.3, "all7_ovrl": 1.697},
+    "OmniVR_HP200": {"speech4_ovrl": 2.197, "speech4_env": 0.793, "music3_env": 0.654, "music3_pops": 43.3, "all7_ovrl": 1.882},
+    "Omni_H3_AV_DualRoute": {"speech4_ovrl": 2.904, "speech4_env": 0.836, "music3_env": 0.960, "music3_pops": 1.0, "all7_ovrl": 2.119}
+  },
+  "showcase_tracks": {
+    "dickson_1894": {"title": "Dickson Experimental Sound Film (1894-1895)", "route": "music_guard", "lq_label": "Wax Cylinder", "ours_env": 0.996, "omnivr_env": 0.670, "voicefixer_env": -0.081, "deepfilternet3_env": 0.091, "demucs_env": -0.170},
+    "gus_visser_1925": {"title": "Gus Visser and His Singing Duck (1925)", "route": "speech", "lq_ovrl": 1.66, "ours_ovrl": 3.01, "omnivr_ovrl": 2.00, "voicefixer_ovrl": 2.60, "deepfilternet3_ovrl": 2.24, "demucs_ovrl": 1.95},
+    "street_angel_1937": {"title": "Street Angel (1937) Singing & Erhu", "route": "music_guard", "ours_env": 0.999, "ours_pops": 0, "omnivr_env": 0.530, "omnivr_pops": 21, "voicefixer_env": 0.267, "deepfilternet3_env": 0.045, "demucs_env": 0.046}
+  }
+}

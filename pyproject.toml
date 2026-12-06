@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "omni-h3-av"
+version = "1.0.0"
+description = "Omni-H3-AV: Scaling Universal Audio-Video Restoration to Infinite Horizons"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+  {name = "Zihao He", email = "hzh813009547@gmail.com"},
+  {name = "Songhua Liu", email = "liusonghua@sjtu.edu.cn"},
+]
+dependencies = [
+  "numpy>=1.24.0",
+  "scipy>=1.11.0",
+  "Pillow>=10.0.0",
+  "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+full = [
+  "torch>=2.4.0",
+  "safetensors>=0.4.2",
+  "soundfile>=0.12.1",
+  "transformers>=4.49.0",
+  "opencv-python>=4.8.0",
+  "imageio-ffmpeg>=0.4.9",
+]
+
+[project.scripts]
+omni-h3-av = "omni_h3_av.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["omni_h3_av*"]

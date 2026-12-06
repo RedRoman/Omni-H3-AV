@@ -1,0 +1,11 @@
+numpy>=1.24.0
+scipy>=1.11.0
+Pillow>=10.0.0
+PyYAML>=6.0
+# Optional GPU/NPU full-model inference & training dependencies:
+# torch>=2.4.0
+# safetensors>=0.4.2
+# soundfile>=0.12.1
+# transformers>=4.49.0
+# opencv-python>=4.8.0
+# imageio-ffmpeg>=0.4.9

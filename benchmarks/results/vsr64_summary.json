@@ -1,0 +1,15 @@
+{
+  "benchmark": "Normal-VSR-64",
+  "num_clips": 64,
+  "regimes": 8,
+  "methods": {
+    "Input_LQ": {"weather_psnr": 15.13, "weather_lpips": 0.5763, "lowlight_psnr": 24.58, "lowlight_lpips": 0.5789, "blur_noise_psnr": 24.16, "blur_noise_lpips": 0.4304, "sr_comp_psnr": 28.58, "sr_comp_lpips": 0.1608, "sub7_psnr": 26.43, "sub7_lpips": 0.2754, "all64_psnr": 26.79, "all64_lpips": 0.3398},
+    "RealESRGAN": {"weather_psnr": 15.06, "weather_lpips": 0.6129, "lowlight_psnr": 31.95, "lowlight_lpips": 0.1094, "blur_noise_psnr": 24.95, "blur_noise_lpips": 0.2833, "sr_comp_psnr": 27.86, "sr_comp_lpips": 0.1358, "sub7_psnr": 26.49, "sub7_lpips": 0.1788, "all64_psnr": 27.62, "all64_lpips": 0.2065},
+    "PromptIR": {"weather_psnr": 18.03, "weather_lpips": 0.4080, "lowlight_psnr": 31.28, "lowlight_lpips": 0.2810, "blur_noise_psnr": 23.72, "blur_noise_lpips": 0.4291, "sr_comp_psnr": 28.04, "sr_comp_lpips": 0.1664, "sub7_psnr": 26.88, "sub7_lpips": 0.2713, "all64_psnr": 27.80, "all64_lpips": 0.2650},
+    "PiSA_SR": {"weather_psnr": 14.33, "weather_lpips": 0.5943, "lowlight_psnr": 25.00, "lowlight_lpips": 0.2589, "blur_noise_psnr": 24.39, "blur_noise_lpips": 0.2264, "sr_comp_psnr": 24.85, "sr_comp_lpips": 0.2197, "sub7_psnr": 23.91, "sub7_lpips": 0.2458, "all64_psnr": 23.73, "all64_lpips": 0.2681},
+    "InfVSR": {"weather_psnr": 14.65, "weather_lpips": 0.5222, "lowlight_psnr": 26.28, "lowlight_lpips": 0.1497, "blur_noise_psnr": 25.13, "blur_noise_lpips": 0.1944, "sr_comp_psnr": 25.71, "sr_comp_lpips": 0.1613, "sub7_psnr": 24.73, "sub7_lpips": 0.1886, "all64_psnr": 24.89, "all64_lpips": 0.2034},
+    "SeedVR2_3B": {"weather_psnr": 14.64, "weather_lpips": 0.5895, "lowlight_psnr": 25.84, "lowlight_lpips": 0.1761, "blur_noise_psnr": 25.85, "blur_noise_lpips": 0.1808, "sr_comp_psnr": 26.73, "sr_comp_lpips": 0.1809, "sub7_psnr": 25.13, "sub7_lpips": 0.1836, "all64_psnr": 25.24, "all64_lpips": 0.2142},
+    "Omni_H3_AV_S1": {"weather_psnr": 22.54, "weather_lpips": 0.1478, "lowlight_psnr": 27.79, "lowlight_lpips": 0.1072, "blur_noise_psnr": 25.68, "blur_noise_lpips": 0.1769, "sr_comp_psnr": 29.72, "sr_comp_lpips": 0.0926, "sub7_psnr": 26.82, "sub7_lpips": 0.1101, "all64_psnr": 28.21, "all64_lpips": 0.1105},
+    "Omni_H3_AV_S1_S2": {"weather_psnr": 22.23, "weather_lpips": 0.1601, "lowlight_psnr": 27.03, "lowlight_lpips": 0.1187, "blur_noise_psnr": 25.28, "blur_noise_lpips": 0.1838, "sr_comp_psnr": 28.80, "sr_comp_lpips": 0.1037, "sub7_psnr": 26.55, "sub7_lpips": 0.1197, "all64_psnr": 27.54, "all64_lpips": 0.1202}
+  }
+}
