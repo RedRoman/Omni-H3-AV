@@ -22,8 +22,8 @@
         <a href="#method">Method</a>
         <a href="#archival">Archival</a>
         <a href="#streaming">Streaming</a>
-        <a href="#modern">Modern AV</a>
-        <a href="#audio">Audio</a>
+        <a href="#modern">Modern &amp; VSR</a>
+        <a href="#audio">Audio Lab</a>
         <a href="#release">Release</a>
       </nav>
     </div>
@@ -95,7 +95,7 @@
         <div class="result-summary">
           <div class="result-context">
             <h3>Unified restoration summary</h3>
-            <p>Single checkpoint evaluated across Normal-VSR-64, Holdout-57, 6,513 archival frames, and 180 s streaming.</p>
+            <p>Single checkpoint evaluated across Normal-VSR-64, Holdout-57, 6,513 archival frames, Color-GT-6, and 180 s streaming.</p>
           </div>
           <div class="metric-col">
             <strong>58.3%</strong>
@@ -119,14 +119,14 @@
         <p class="section-label">Motivation</p>
         <div class="section-head">
           <h2>Why naive unification breaks</h2>
-          <p>Modern VSR, paired bilingual dialogue, and century-old archival reels pull a monolithic audiovisual denoiser in three mutually incompatible directions.</p>
+          <p>Modern VSR, paired multilingual dialogue, and century-old archival reels pull a monolithic audiovisual denoiser in three mutually incompatible directions.</p>
         </div>
 
         <div class="spec-grid">
           <div class="spec-item">
             <span class="spec-num">01 &middot; Photometric &amp; Text Drift</span>
             <h3>CFG warmth &amp; stroke collapse</h3>
-            <p>High classifier-free guidance tints white garments amber, bleeds color into monochrome ink, etches spurious texture on smooth skin, and garbles dense CJK/Latin subtitles.</p>
+            <p>High classifier-free guidance tints white garments amber, bleeds color into monochrome ink, etches spurious texture on smooth skin, and garbles dense CJK/Hangul/Latin subtitles.</p>
           </div>
           <div class="spec-item">
             <span class="spec-num">02 &middot; Finite Attention Horizons</span>
@@ -136,7 +136,7 @@
           <div class="spec-item">
             <span class="spec-num">03 &middot; Acoustic Regime Conflict</span>
             <h3>Speech enhancers erase music</h3>
-            <p>Models trained to suppress non-speech energy mistake 1894 wax-cylinder violin or 1937 operatic singing for structured noise, collapsing musical envelopes below 0.17.</p>
+            <p>Models trained to suppress non-speech energy mistake 1894 wax-cylinder violin, 1937 operatic singing, or unseen studio music for structured noise, collapsing musical envelopes below 0.17.</p>
           </div>
         </div>
       </div>
@@ -176,12 +176,12 @@
           <div class="spec-item">
             <span class="spec-num">Stage II &middot; Long-Horizon Video</span>
             <h3>3&times;17 stride locking &amp; progressive AdaLN</h3>
-            <p>Locks chunk stride to 51 frames (3&times;17 VAE period), pinning 5 carried prefix tokens, ramping 2 transition tokens [0.35, 0.70] under shared overlap noise, and resetting cleanly via a flicker-immune 7-frame median cut detector.</p>
+            <p>Locks chunk stride to 51 frames (3&times;17 VAE period), pinning 5 carried prefix tokens, ramping 2 transition tokens [0.35, 0.70] under shared overlap noise, and resetting cleanly via a flicker-immune 7-frame median cut detector plus ShotMem re-entry memory.</p>
           </div>
           <div class="spec-item">
             <span class="spec-num">Stage III &middot; 32 kHz Audio</span>
             <h3>Semantically vetoed dual-route restoration</h3>
-            <p>Pairs a 24-band BS-GridNet front-end and partial-noise Audio DiT (&sigma;<sub>start</sub> &isin; [0.40, 0.75]) with a physical-consistency + frozen AST music veto gate that routes violin, singing, and ambience to a tonal-notch de-popped Music Guard.</p>
+            <p>Pairs a 24-band BS-GridNet front-end and partial-noise Audio DiT (&sigma;<sub>start</sub> &isin; [0.40, 0.75]) with a physical-consistency + frozen AST music veto gate that routes violin, singing, and unseen OOS music to a tonal-notch de-popped Music Guard.</p>
           </div>
         </div>
       </div>
@@ -193,7 +193,7 @@
         <p class="section-label">Archival Cinema</p>
         <div class="section-head">
           <h2>Century-old sound films <span class="section-type">1894&ndash;1929</span></h2>
-          <p>Select a historical reel from the scene rail and drag across the playing frame to compare raw archival scans directly against Omni-H3-AV. Switch soundtracks live between restored and original audio.</p>
+          <p>Select a historical sound reel from the scene rail and drag across the playing frame to compare raw archival scans directly against Omni-H3-AV. Switch soundtracks live between restored and original audio.</p>
         </div>
 
         <div class="demo-frame">
@@ -212,9 +212,9 @@
                 Lambchops
                 <small>1929 &middot; Stage Dialogue</small>
               </button>
-              <button class="rail-btn" type="button" data-film="alice_1903">
-                Alice in Wonderland
-                <small>1903 &middot; Silent Nitrate</small>
+              <button class="rail-btn" type="button" data-film="finding_his_voice_1929">
+                Finding His Voice
+                <small>1929 &middot; 2D Ink Animation</small>
               </button>
             </div>
 
@@ -252,7 +252,7 @@
         <div class="result-summary">
           <div class="result-context">
             <h3>Archival-7 visual &amp; audio</h3>
-            <p>Evaluated across 6,513 real historical frames (1894&ndash;1937) against monochrome VSR, colorization cascades, and public OmniVR.</p>
+            <p>Evaluated across 6,513 real historical frames (1894&ndash;1937), including 60 s reels (Great Gabbo, Mumbai, Street Angel in the sliders below).</p>
           </div>
           <div class="metric-col">
             <strong>0.5667</strong>
@@ -276,34 +276,34 @@
         <p class="section-label">Long-Horizon Streaming</p>
         <div class="section-head">
           <h2>Infinite-horizon phase-locking <span class="section-type">O(1) HBM</span></h2>
-          <p>Switch between our continuous 60-second five-shot archival showcase and controlled 4-way training-free stitching ablations under identical weights.</p>
+          <p>Explore continuous multi-shot streaming, controlled 4-way stitching ablations, and our brand-new Color-GT-6 and 180-second ShotMem re-entry visual audits.</p>
         </div>
 
         <div class="demo-frame">
           <div class="switch-bar">
             <div class="switch-group" id="streamModeTabs">
-              <button class="seg-btn active" type="button" data-panel="reel60">60-Second 5-Shot Continuous Reel</button>
+              <button class="seg-btn active" type="button" data-panel="reel48">48-Second 4-Shot Continuous Reel</button>
               <button class="seg-btn" type="button" data-panel="ablation4">4-Way Chunk Stitching Ablation</button>
+              <button class="seg-btn" type="button" data-panel="colorgtAudit">Color-GT-6 &amp; 180 s ShotMem Audit</button>
             </div>
             <span class="case-meta">3&times;17 VAE Period &middot; Zero Retraining</span>
           </div>
 
-          <div id="panelReel60">
+          <div id="panelReel48">
             <div class="three-way-bar">
               <div class="three-way-lbl">1. Original Archival LQ</div>
               <div class="three-way-lbl">2. Naive Pixel Overlap</div>
               <div class="three-way-lbl ours">3. Omni-H3-AV (PhaseLock-NativeMask)</div>
             </div>
-            <video class="video-player" id="long60sVideo" controls playsinline preload="metadata" src="media/videos/longvideo_60s_3way.mp4"></video>
+            <video class="video-player" id="long48sVideo" controls playsinline preload="metadata" src="media/videos/longvideo_48s_4shots_3way.mp4"></video>
             <div class="switch-group" style="margin-top: 12px;" id="shotJumpBar">
-              <button class="seg-btn active" type="button" data-sec="0.2">0:00 Alice (1903)</button>
-              <button class="seg-btn" type="button" data-sec="14.2">0:14 Dickson (1894)</button>
-              <button class="seg-btn" type="button" data-sec="28.2">0:28 Gus Visser (1925)</button>
-              <button class="seg-btn" type="button" data-sec="39.2">0:39 Lambchops (1929)</button>
-              <button class="seg-btn" type="button" data-sec="50.2">0:50 Finding His Voice (1929)</button>
+              <button class="seg-btn active" type="button" data-sec="0.2">0:00 Dickson (1894)</button>
+              <button class="seg-btn" type="button" data-sec="12.2">0:12 Gus Visser (1925)</button>
+              <button class="seg-btn" type="button" data-sec="24.2">0:24 Lambchops (1929)</button>
+              <button class="seg-btn" type="button" data-sec="36.2">0:36 Finding His Voice (1929)</button>
             </div>
             <div class="case-score">
-              <strong>Single-process 1,440-frame streaming:</strong> Automatic 7-frame median cut detection resets prefix state cleanly across four hard shot cuts while maintaining strictly flat HBM and flash-free pans inside every shot.
+              <strong>Single-process multi-shot streaming:</strong> Automatic 7-frame median cut detection resets prefix state cleanly across hard shot cuts while maintaining strictly flat O(1) HBM and flash-free pans inside every shot.
             </div>
           </div>
 
@@ -315,6 +315,19 @@
             <video class="video-player" id="ablationQuadVideo" controls playsinline loop preload="metadata" src="media/videos/ablation4_dickson_1894.mp4"></video>
             <div class="case-score">
               <strong>Same weights, four stitching strategies:</strong> Hard Chunk flashes 15.5&times;&ndash;18.6&times; at boundaries; Naive Pixel Overlap softens seams (0.72/0.84 sharpness); RePaint-Flow drifts chromatically; PhaseLock-NativeMask locks bronze &amp; skin tones at 0.80&times;/0.52&times;.
+            </div>
+          </div>
+
+          <div id="panelColorgtAudit" style="display: none;">
+            <div class="switch-group" style="margin-bottom: 12px;" id="streamAuditTabs">
+              <button class="seg-btn active" type="button" data-img="media/images/colorgt6_audit.jpg" data-note="<strong>Controlled Color-GT-6 (6 real-color modern scenes):</strong> Identical weights across Red Shirt, Stage Singer, Wood Splitter, Steam Locomotive, Live Concert, and Brass Bell. PhaseLock cuts full-overlap 8&times;8 chroma peaks to 1.45 (vs. 2.52 Bin7+5f and 3.57 Continuum-39f+5f) while tracking true GT luminance &amp; object tone.">Color-GT-6 (6 Modern Color Scenes)</button>
+              <button class="seg-btn" type="button" data-img="media/images/shotmem180_audit.jpg" data-note="<strong>180-Second / 5,400-Frame ShotMem Re-Entry:</strong> Across >100 s intervening cutaways (107 chunks at flat 54.99 GB HBM), ShotMem recovers original shot appearance on all 4/4 re-entry cuts, cutting re-entry Lab &Delta;E 3.64&times; (8.26 &rarr; 2.27).">180 s (5,400 f) ShotMem Re-Entry</button>
+            </div>
+            <div class="arch-stage">
+              <img id="streamAuditImg" src="media/images/colorgt6_audit.jpg" alt="Color-GT-6 and 180s ShotMem visual audit" />
+            </div>
+            <div class="case-score" id="streamAuditNote">
+              <strong>Controlled Color-GT-6 (6 real-color modern scenes):</strong> Identical weights across Red Shirt, Stage Singer, Wood Splitter, Steam Locomotive, Live Concert, and Brass Bell. PhaseLock cuts full-overlap 8&times;8 chroma peaks to 1.45 (vs. 2.52 Bin7+5f and 3.57 Continuum-39f+5f) while tracking true GT luminance &amp; object tone.
             </div>
           </div>
         </div>
@@ -343,28 +356,68 @@
     <!-- Modern Paired AV & High-Res Sliders Band -->
     <section id="modern" class="section band-white">
       <div class="shell">
-        <p class="section-label">Modern &amp; Archival Comparisons</p>
+        <p class="section-label">Modern, Holdout-57 &amp; Multi-Degradation VSR</p>
         <div class="section-head">
-          <h2>Paired multilingual AV &amp; frame fidelity</h2>
-          <p>Inspect synchronized multilingual speech clips side-by-side or via live timestamp-locked A/B/C switching, and examine high-resolution before/after frame crops.</p>
+          <h2>Diverse scene gallery <span class="section-type">26 Cases</span></h2>
+          <p>Inspect 8 synchronized paired audiovisual clips in side-by-side or live A/B/C mode, and drag across 18 completely distinct high-resolution scenes spanning strictly unseen Holdout-57 multilingual footage, 6 multi-degradation VSR regimes, and 60-second archival reels.</p>
         </div>
 
         <div class="demo-frame">
           <div class="switch-bar">
             <div class="switch-group" id="modernMainTabs">
-              <button class="seg-btn active" type="button" data-panel="modernAvPanel">Paired Multilingual Joint AV</button>
-              <button class="seg-btn" type="button" data-panel="frameSliderPanel">High-Res Frame &amp; Subtitle Sliders</button>
+              <button class="seg-btn active" type="button" data-panel="frameSliderPanel">18 High-Res Interactive Frame Sliders</button>
+              <button class="seg-btn" type="button" data-panel="modernAvPanel">8 Paired Multilingual Joint-AV Clips</button>
             </div>
-            <span class="case-meta">OmniVRBench &amp; Historical Scans</span>
+            <span class="case-meta">Holdout-57 &middot; Normal-VSR-64 &middot; Archival-7</span>
           </div>
 
-          <!-- Sub-panel A: Modern Joint AV -->
-          <div id="modernAvPanel">
+          <!-- Sub-panel B (Default Active for immediate rich visual exploration): 18 High-Res Visual Sliders -->
+          <div id="frameSliderPanel">
+            <div class="switch-bar" style="border-bottom: none; padding-bottom: 0; margin-bottom: 12px;">
+              <div class="switch-group" id="imgCatTabs">
+                <button class="seg-btn active" type="button" data-cat="all">All Scenes (18)</button>
+                <button class="seg-btn" type="button" data-cat="holdout57">Holdout-57 Multilingual (6)</button>
+                <button class="seg-btn" type="button" data-cat="vsr">Multi-Degradation VSR (6)</button>
+                <button class="seg-btn" type="button" data-cat="archival">Archival Cinema &amp; Studio (6)</button>
+              </div>
+              <span class="case-meta" id="imgSceneCounter">18 Distinct Scenes</span>
+            </div>
+
+            <div class="rail-layout">
+              <div class="scene-rail scrollable" id="imgSceneRail">
+                <div class="rail-title">Select Scene</div>
+              </div>
+              <div>
+                <div class="switch-bar" style="padding-bottom: 10px; margin-bottom: 12px;">
+                  <div class="switch-group" id="imgLeftTabs"></div>
+                  <div class="switch-group" id="imgRightTabs"></div>
+                </div>
+                <div class="compare-stage" id="imgStage" style="--split: 50%;">
+                  <img id="imgLeft" alt="Left baseline comparison frame" />
+                  <div class="compare-overlay">
+                    <img id="imgRight" alt="Right restored comparison frame" />
+                  </div>
+                  <div class="compare-divider"><div class="compare-handle">&#9664;&#9654;</div></div>
+                  <span class="stage-tag left" id="imgLeftLabel">Input LQ</span>
+                  <span class="stage-tag right" id="imgRightLabel">Omni-H3-AV (Ours)</span>
+                </div>
+                <div class="case-score" id="imgSceneNote"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-panel A: 8 Modern Joint AV Clips -->
+          <div id="modernAvPanel" style="display: none;">
             <div class="switch-bar" style="border-bottom: none; padding-bottom: 0; margin-bottom: 14px;">
               <div class="switch-group" id="modernClipTabs">
-                <button class="seg-btn active" type="button" data-clip="037">Clip 037 &middot; Close-Up English Speech</button>
-                <button class="seg-btn" type="button" data-clip="013">Clip 013 &middot; Studio Dialogue &amp; Fabric</button>
-                <button class="seg-btn" type="button" data-clip="068">Clip 068 &middot; Indoor Speech &amp; Background</button>
+                <button class="seg-btn active" type="button" data-clip="037">037 &middot; Close-Up EN</button>
+                <button class="seg-btn" type="button" data-clip="013">013 &middot; Studio ZH</button>
+                <button class="seg-btn" type="button" data-clip="068">068 &middot; Indoor EN</button>
+                <button class="seg-btn" type="button" data-clip="041">041 &middot; Kitten Fur &amp; CJK</button>
+                <button class="seg-btn" type="button" data-clip="053">053 &middot; Bilingual Studio</button>
+                <button class="seg-btn" type="button" data-clip="026">026 &middot; Motion Blur Foliage</button>
+                <button class="seg-btn" type="button" data-clip="038">038 &middot; Outdoor Fabric</button>
+                <button class="seg-btn" type="button" data-clip="040">040 &middot; Fine Stripes</button>
               </div>
               <div class="switch-group" id="modernModeTabs">
                 <button class="seg-btn active" type="button" data-mode="sbs">Side-by-Side</button>
@@ -399,30 +452,7 @@
               <button class="seg-btn active" id="modernAudOurs" type="button">Audio: Ours</button>
               <button class="seg-btn" id="modernAudLq" type="button">Audio: Input LQ</button>
             </div>
-          </div>
-
-          <!-- Sub-panel B: High-Res Visual Sliders -->
-          <div id="frameSliderPanel" style="display: none;">
-            <div class="rail-layout">
-              <div class="scene-rail" id="imgSceneRail">
-                <div class="rail-title">Select Scene</div>
-              </div>
-              <div>
-                <div class="switch-bar" style="padding-bottom: 10px; margin-bottom: 12px;">
-                  <div class="switch-group" id="imgLeftTabs"></div>
-                  <div class="switch-group" id="imgRightTabs"></div>
-                </div>
-                <div class="compare-stage" id="imgStage" style="--split: 50%;">
-                  <img id="imgLeft" alt="Left baseline comparison frame" />
-                  <div class="compare-overlay">
-                    <img id="imgRight" alt="Right restored comparison frame" />
-                  </div>
-                  <div class="compare-divider"><div class="compare-handle">&#9664;&#9654;</div></div>
-                  <span class="stage-tag left" id="imgLeftLabel">Input LQ</span>
-                  <span class="stage-tag right" id="imgRightLabel">Omni-H3-AV (Ours)</span>
-                </div>
-              </div>
-            </div>
+            <div class="case-score" id="modernClipNote"></div>
           </div>
         </div>
 
@@ -477,19 +507,19 @@
       </div>
     </section>
 
-    <!-- 6-System Audio Restoration Lab Band -->
+    <!-- 10-Track Dual-Route Audio Restoration Lab Band -->
     <section id="audio" class="section band-cool">
       <div class="shell">
-        <p class="section-label">Dual-Route Audio</p>
+        <p class="section-label">Dual-Route Audio Lab</p>
         <div class="section-head">
-          <h2>Dialogue clarity, music intact <span class="section-type">32 kHz</span></h2>
-          <p>Press play once and click any of the six acoustic systems mid-playback to switch seamlessly at the exact same timestamp and hear how Music Guard prevents instrumental collapse.</p>
+          <h2>Dialogue clarity, music intact <span class="section-type">10 Tracks &middot; 32 kHz</span></h2>
+          <p>Audition 10 diverse tracks spanning century-old archival recordings, unseen multilingual Holdout-57 speech (JA, FR, DE, ZH), unseen OOS-FMA music, and a 30-second live Speech&rarr;Music switch. Switch systems mid-playback at the exact same timestamp.</p>
         </div>
 
         <div class="demo-frame">
           <div class="rail-layout">
-            <div class="scene-rail" id="audioTrackRail">
-              <div class="rail-title">Select Track</div>
+            <div class="scene-rail scrollable" id="audioTrackRail">
+              <div class="rail-title">Archival (6-System)</div>
               <button class="rail-btn active" type="button" data-track="dickson_1894">
                 Dickson (1894)
                 <small>Violin Solo &middot; Music Guard</small>
@@ -501,6 +531,38 @@
               <button class="rail-btn" type="button" data-track="street_angel_1937">
                 Street Angel (1937)
                 <small>Singing + Erhu &middot; Music Guard</small>
+              </button>
+
+              <div class="rail-divider">Holdout-57 Multilingual</div>
+              <button class="rail-btn" type="button" data-track="ho57_ja_042">
+                Clip 042 &middot; Japanese
+                <small>Unseen JA Speech</small>
+              </button>
+              <button class="rail-btn" type="button" data-track="ho57_fr_058">
+                Clip 058 &middot; French
+                <small>Unseen FR Speech</small>
+              </button>
+              <button class="rail-btn" type="button" data-track="ho57_de_009">
+                Clip 009 &middot; German
+                <small>Unseen DE Speech</small>
+              </button>
+              <button class="rail-btn" type="button" data-track="ho57_zh_033">
+                Clip 033 &middot; Chinese
+                <small>Unseen ZH Speech</small>
+              </button>
+
+              <div class="rail-divider">OOS Music &amp; Stress</div>
+              <button class="rail-btn" type="button" data-track="oos_fma_classical">
+                OOS-FMA Classical
+                <small>Unseen Ambient Music</small>
+              </button>
+              <button class="rail-btn" type="button" data-track="oos_fma_folk">
+                OOS-FMA Folk Vocal
+                <small>Unseen Vocal + Guitar</small>
+              </button>
+              <button class="rail-btn" type="button" data-track="stress_dynamic_30s">
+                30 s Dynamic Switch
+                <small>0&ndash;15 s Speech &rarr; 15&ndash;30 s Music</small>
               </button>
             </div>
 
@@ -527,7 +589,7 @@
         </div>
 
         <div class="tbl-block">
-          <p class="tbl-caption">Table 2. Six-system acoustic benchmark across all seven archival sound films (1894&ndash;1937).</p>
+          <p class="tbl-caption">Table 2. Six-system acoustic benchmark across all seven archival sound films (1894&ndash;1937) and pooled 56-track unseen OOS music protection.</p>
           <div class="tbl-wrap">
             <table class="bench">
               <thead>

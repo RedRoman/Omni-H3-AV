@@ -16,3 +16,14 @@ outputs/
 *.bin
 *.safetensors
 *.sb-*
+docs/media/videos/archival_alice_1903_lq.mp4
+docs/media/videos/archival_alice_1903_ours.mp4
+docs/media/videos/longvideo_60s_3way.mp4
+docs/media/images/sliders/vsr_lowlight_*
+docs/media/images/sliders/vsr_sensor_noise_*
+docs/media/images/sliders/ho57_039_choir_*
+docs/media/images/sliders/ho57_047_treehouse_*
+docs/media/images/sliders/ho57_050_florist_*
+docs/media/images/sliders/ho57_056_f1_*
+docs/media/images/sliders/ho57_059_roof_*
+docs/media/images/sliders/ho57_066_emblem_*
