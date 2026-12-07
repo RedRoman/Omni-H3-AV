@@ -10,8 +10,8 @@
     "Omni_H3_AV_DualRoute": {"speech4_ovrl": 2.904, "speech4_env": 0.836, "music3_env": 0.960, "music3_pops": 1.0, "all7_ovrl": 2.119}
   },
   "showcase_tracks": {
-    "dickson_1894": {"title": "Dickson Experimental Sound Film (1894-1895)", "route": "music_guard", "lq_label": "Wax Cylinder", "ours_env": 0.996, "omnivr_env": 0.670, "voicefixer_env": -0.081, "deepfilternet3_env": 0.091, "demucs_env": -0.170},
+    "dickson_1894": {"title": "Dickson Experimental Sound Film (1894-1895)", "route": "music_guard", "lq_label": "Wax Cylinder", "ours_env": 0.997, "omnivr_env": 0.670, "voicefixer_env": -0.081, "deepfilternet3_env": 0.091, "demucs_env": -0.170},
     "gus_visser_1925": {"title": "Gus Visser and His Singing Duck (1925)", "route": "speech", "lq_ovrl": 1.66, "ours_ovrl": 3.01, "omnivr_ovrl": 2.00, "voicefixer_ovrl": 2.60, "deepfilternet3_ovrl": 2.24, "demucs_ovrl": 1.95},
-    "street_angel_1937": {"title": "Street Angel (1937) Singing & Erhu", "route": "music_guard", "ours_env": 0.999, "ours_pops": 0, "omnivr_env": 0.530, "omnivr_pops": 21, "voicefixer_env": 0.267, "deepfilternet3_env": 0.045, "demucs_env": 0.046}
+    "street_angel_1937": {"title": "Street Angel (1937) Singing & Erhu", "route": "music_guard", "ours_env": 0.999, "ours_pops": 0, "omnivr_env": 0.530, "omnivr_pops": 8, "voicefixer_env": 0.267, "deepfilternet3_env": 0.045, "demucs_env": 0.046}
   }
 }
