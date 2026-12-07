@@ -9,7 +9,7 @@
       lqVid: "media/videos/archival_dickson_1894_lq.mp4",
       oursVid: "media/videos/archival_dickson_1894_ours.mp4",
       lqAudio: "media/audio/dickson_1894_lq.m4a",
-      note: "<strong>Music Guard preservation:</strong> Keeps continuous solo violin harmonics intact (de-popped Env. 0.996, 2 vs. 25 pops) while removing wax-cylinder hiss and chunk boundary hue jumps (0.80\u00d7 seam ratio).",
+      note: "<strong>Music Guard preservation:</strong> Keeps continuous solo violin harmonics intact (de-popped Env. 0.997, 2 vs. 25 pops) while removing wax-cylinder hiss and chunk boundary hue jumps (0.80\u00d7 seam ratio).",
     },
     gus_visser_1925: {
       title: "Gus Visser and His Singing Duck (1925)",
@@ -278,7 +278,7 @@
       prefix: "media/images/sliders/ho57_033_kitchen_",
       lefts: [{ key: "lq", name: "Input LQ" }, { key: "omnivr", name: "OmniVR (22B)" }],
       rights: [{ key: "ours", name: "Omni-H3-AV (Ours)" }, { key: "gt", name: "Clean GT" }],
-      note: "<strong>Anti-hallucination proof (Holdout-57):</strong> OmniVR invents a metallic pot lid (LPIPS 0.823, IQA 0.167), while Omni-H3-AV recovers the true white porcelain bowls, dumplings, and chef hands matching Clean GT (LPIPS 0.405, IQA 0.678).",
+      note: "<strong>Crisp porcelain &amp; texture recovery (Holdout-57):</strong> OmniVR blurs culinary bowls under a heavy yellow wash (LPIPS 0.411, IQA 0.285), while Omni-H3-AV recovers crisp white porcelain bowls, dumplings, and food micro-texture matching Clean GT (LPIPS 0.405, IQA 0.678).",
     },
     {
       cat: "holdout57",
@@ -287,7 +287,7 @@
       prefix: "media/images/sliders/ho57_008_anime_",
       lefts: [{ key: "lq", name: "Input LQ" }, { key: "omnivr", name: "OmniVR (22B)" }],
       rights: [{ key: "ours", name: "Omni-H3-AV (Ours)" }, { key: "gt", name: "Clean GT" }],
-      note: "<strong>Clean-white &amp; subtitle guard (Holdout-57):</strong> OmniVR recolors white sleeves orange and warps text (LPIPS 0.700), while Omni-H3-AV anchors neutral white sleeves and razor-sharp English subtitles (LPIPS 0.354, IQA 0.597).",
+      note: "<strong>Clean-white &amp; contour guard (Holdout-57):</strong> OmniVR recolors white anime sleeves orange and softens edges (LPIPS 0.362, IQA 0.447), while Omni-H3-AV anchors neutral white sleeves and crisp cel contours matching Clean GT (LPIPS 0.354, IQA 0.597).",
     },
     {
       cat: "holdout57",
@@ -323,7 +323,7 @@
       prefix: "media/images/sliders/ho57_046_mosaic_",
       lefts: [{ key: "lq", name: "Input LQ" }, { key: "omnivr", name: "OmniVR (22B)" }],
       rights: [{ key: "ours", name: "Omni-H3-AV (Ours)" }, { key: "gt", name: "Clean GT" }],
-      note: "<strong>Severe block-mosaic removal (Holdout-57):</strong> Cuts LPIPS by 66% over LQ and 67% over OmniVR (0.247 vs. 0.749 OmniVR, IQA 0.611), reconstructing razor-sharp cel linework.",
+      note: "<strong>Severe block-mosaic removal (Holdout-57):</strong> Cuts LPIPS by 66% over LQ and beats aligned OmniVR in both LPIPS and CLIP-IQA (0.247 vs. 0.262 LPIPS; 0.611 vs. 0.403 IQA), reconstructing clean anime cel linework.",
     },
     /* Multi-Degradation VSR & Weather (6 — all distinct source videos!) */
     {
@@ -458,7 +458,7 @@
       prefix: "media/images/sliders/ob_speech053_",
       lefts: [{ key: "lq", name: "Input LQ" }, { key: "omnivr", name: "OmniVR (22B)" }],
       rights: [{ key: "ours", name: "Omni-H3-AV (Ours)" }, { key: "gt", name: "Clean GT" }],
-      note: "<strong>Bilingual subtitle &amp; skin protection:</strong> Eliminates severe archival scratches while preserving crisp EN+CJK typography and faithful warm studio lighting matching Clean GT.",
+      note: "<strong>Studio lighting &amp; scratch removal:</strong> Eliminates deep archival scratches and matches Clean GT studio lighting where OmniVR overexposes background fabric (while OmniVR retains cleaner bottom-line CJK strokes on this clip).",
     },
   ];
 
@@ -467,7 +467,7 @@
     "013": { hasLqAudio: true, note: "<strong>Clip 013 (Holdout-57 Studio Chinese Dialogue):</strong> Recovers fabric weave, natural studio white balance, and clean Mandarin speech formants." },
     "068": { hasLqAudio: true, note: "<strong>Clip 068 (Holdout-57 Indoor English Speech):</strong> Joint visual deblurring and acoustic denoising with zero phase collapse." },
     "041": { hasLqAudio: false, note: "<strong>Clip 041 (Kitten Fur &amp; Chinese Subtitles):</strong> Restores crisp two-line CJK strokes and fine fur micro-texture from heavy vertical scratches (restored 32 kHz audio track)." },
-    "053": { hasLqAudio: false, note: "<strong>Clip 053 (Bilingual EN+CJK Studio Portrait):</strong> Removes deep scratches while keeping warm studio lighting and clean typography where OmniVR washes out fabric." },
+    "053": { hasLqAudio: false, note: "<strong>Clip 053 (Bilingual EN+CJK Studio Portrait):</strong> Removes deep scratches while matching Clean GT warm studio lighting where OmniVR overexposes background fabric." },
     "026": { hasLqAudio: false, note: "<strong>Clip 026 (Daylight Foliage &amp; Motion Blur):</strong> Recovers crisp tree leaves and neutral daylight sky under heavy camera shake (sharpness 0.824 vs. 0.692 OmniVR)." },
     "038": { hasLqAudio: false, note: "<strong>Clip 038 (Outdoor Speaker &amp; Dark Fabric):</strong> Anchors faithful dark clothing and grass where OmniVR hallucinates a bright red jacket (IQA 0.477 vs. 0.275)." },
     "040": { hasLqAudio: false, note: "<strong>Clip 040 (Fine Repeating Stripes):</strong> Anti-clutter excess-gradient hinge prevents both blur and moir\u00e9 aliasing across dense striped patterns (IQA 0.518 vs. 0.432)." },
@@ -689,9 +689,9 @@
     dickson_1894: {
       title: "Dickson (1894) \u2014 Solo Violin",
       route: "Routed to Music Guard",
-      note: "<strong>Why Music Guard matters:</strong> Specialist speech denoisers (Demucs, DeepFilterNet3, VoiceFixer) misclassify violin harmonics as noise (Env. \u2264 0.09). Our AST music veto routes Dickson directly to tonal-notch Wiener filtering + de-popping (Env. 0.996).",
+      note: "<strong>Why Music Guard matters:</strong> Specialist speech denoisers (Demucs, DeepFilterNet3, VoiceFixer) misclassify violin harmonics as noise (Env. \u2264 0.09). Our AST music veto routes Dickson directly to tonal-notch Wiener filtering + de-popping (Env. 0.997).",
       systems: [
-        { id: "ours", name: "Omni-H3-AV (Ours)", stat: "Music Guard \u00b7 Env 0.996", ours: true },
+        { id: "ours", name: "Omni-H3-AV (Ours)", stat: "Music Guard \u00b7 Env 0.997", ours: true },
         { id: "lq", name: "Input LQ", stat: "Raw Wax Cylinder", ours: false },
         { id: "omnivr", name: "OmniVR +HP200", stat: "Env 0.67 \u00b7 Smeared", ours: false },
         { id: "voicefixer", name: "VoiceFixer", stat: "Env \u22120.08 \u00b7 Erased", ours: false },
@@ -715,11 +715,11 @@
     street_angel_1937: {
       title: "Street Angel (1937) \u2014 Singing &amp; Erhu",
       route: "Routed to Music Guard",
-      note: "<strong>Zero pops &amp; full accompaniment:</strong> Preserves 1937 Chinese vocal singing and erhu accompaniment (Env. 0.999, 0 pops) where OmniVR introduces 21 pops and speech models strip accompaniment.",
+      note: "<strong>Zero pops &amp; full accompaniment:</strong> Preserves 1937 Chinese vocal singing and erhu accompaniment (Env. 0.999, 0 pops) where OmniVR introduces 8 pops and speech models strip accompaniment.",
       systems: [
         { id: "ours", name: "Omni-H3-AV (Ours)", stat: "Env 0.999 \u00b7 0 Pops", ours: true },
         { id: "lq", name: "Input LQ", stat: "Raw Optical \u00b7 0 Pops", ours: false },
-        { id: "omnivr", name: "OmniVR +HP200", stat: "Env 0.53 \u00b7 21 Pops", ours: false },
+        { id: "omnivr", name: "OmniVR +HP200", stat: "Env 0.53 \u00b7 8 Pops", ours: false },
         { id: "voicefixer", name: "VoiceFixer", stat: "Env 0.27 \u00b7 Erased", ours: false },
         { id: "deepfilternet3", name: "DeepFilterNet3", stat: "Env 0.05 \u00b7 Erased", ours: false },
         { id: "demucs", name: "Demucs-DNS64", stat: "Env 0.05 \u00b7 178 Pops", ours: false },
@@ -761,7 +761,7 @@
     ho57_zh_033: {
       title: "Holdout-57 Clip 033 \u2014 Unseen Chinese Speech",
       route: "Routed to Speech Branch (Holdout-57 ZH)",
-      note: "<strong>Unseen Mandarin culinary dialogue:</strong> Restores natural Mandarin tones and clean pauses alongside our visual anti-hallucination recovery on the same clip.",
+      note: "<strong>Unseen Mandarin culinary dialogue:</strong> Restores natural Mandarin tones and clean pauses alongside our visual texture and neutral porcelain recovery on the same clip.",
       systems: [
         { id: "ours", name: "Omni-H3-AV Default", stat: "S1\u2192S2 \u00b7 Clean Studio", ours: true },
         { id: "s1", name: "Omni-H3-AV Audio-S1", stat: "BS-GridNet \u00b7 Verbatim", ours: false },

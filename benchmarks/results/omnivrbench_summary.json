@@ -9,12 +9,12 @@
     },
     "Holdout_57": {
       "Input_LQ": {"psnr": 15.02, "lpips": 0.7279, "clip_iqa": 0.122, "musiq": 36.41, "white_err": 0.0254, "ocr_cer": 0.8441, "dnsmos_ovrl": 1.417, "sisdr_db": 0.01, "stoi": 0.734},
-      "OmniVR_22B": {"psnr": 15.04, "lpips": 0.3922, "clip_iqa": 0.339, "musiq": 62.94, "white_err": 0.0646, "ocr_cer": 0.5481, "dnsmos_ovrl": 2.509, "sisdr_db": -13.59, "stoi": 0.676},
+      "OmniVR_22B": {"psnr": 15.44, "lpips": 0.3705, "clip_iqa": 0.342, "musiq": 63.06, "white_err": 0.0634, "ocr_cer": 0.5047, "dnsmos_ovrl": 2.509, "sisdr_db": -13.59, "stoi": 0.676},
       "Omni_H3_AV_S1": {"psnr": 15.16, "lpips": 0.3685, "clip_iqa": 0.455, "musiq": 67.69, "white_err": 0.0388, "ocr_cer": 0.5271, "dnsmos_ovrl": 2.543, "sisdr_db": 3.49, "stoi": 0.733},
       "Omni_H3_AV_Default": {"psnr": 14.89, "lpips": 0.3725, "clip_iqa": 0.470, "musiq": 68.66, "white_err": 0.0389, "ocr_cer": 0.5226, "dnsmos_ovrl": 2.762, "sisdr_db": 0.80, "stoi": 0.689}
     },
     "Full_71": {
-      "OmniVR_22B": {"psnr": 15.08, "lpips": 0.3902, "clip_iqa": 0.336, "musiq": 63.52, "white_err": 0.0613, "ocr_cer": 0.4673, "dnsmos_ovrl": 2.565, "sisdr_db": -13.64, "stoi": 0.682},
+      "OmniVR_22B": {"psnr": 15.40, "lpips": 0.3728, "clip_iqa": 0.338, "musiq": 63.62, "white_err": 0.0603, "ocr_cer": 0.4328, "dnsmos_ovrl": 2.565, "sisdr_db": -13.64, "stoi": 0.682},
       "Omni_H3_AV_S1": {"psnr": 15.03, "lpips": 0.3635, "clip_iqa": 0.445, "musiq": 68.10, "white_err": 0.0379, "ocr_cer": 0.4616, "dnsmos_ovrl": 2.547, "sisdr_db": 3.58, "stoi": 0.744},
       "Omni_H3_AV_Default": {"psnr": 14.77, "lpips": 0.3673, "clip_iqa": 0.461, "musiq": 69.01, "white_err": 0.0380, "ocr_cer": 0.4588, "dnsmos_ovrl": 2.778, "sisdr_db": 1.07, "stoi": 0.705}
     }

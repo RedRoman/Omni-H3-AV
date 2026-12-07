@@ -58,7 +58,7 @@ Raw machine-readable summaries are stored in [`benchmarks/results/`](benchmarks/
 | Benchmark Suite | Key Metrics | Input LQ | PromptIR | SeedVR2-3B | InfVSR | OmniVR (22B) | **Omni-H3-AV (S1 / Def.)** |
 |---|---|---:|---:|---:|---:|---:|---:|
 | **Normal-VSR-64 (8 Regimes)** | PSNR (dB) ↑ / LPIPS ↓ | 26.79 / 0.3398 | 27.80 / 0.2650 | 25.24 / 0.2142 | 24.89 / 0.2034 | — | **28.21 / 0.1105** |
-| **OmniVRBench Holdout-57 (Vis.)** | LPIPS ↓ / MUSIQ ↑ / White ↓ | 0.7279 / 36.41 / 0.0254 | — | — | — | 0.3922 / 62.94 / 0.0646 | **0.3685 / 68.66 / 0.0388** |
+| **OmniVRBench Holdout-57 (Vis.)** | LPIPS ↓ / MUSIQ ↑ / White ↓ | 0.7279 / 36.41 / 0.0254 | — | — | — | 0.3705 / 63.06 / 0.0634 | **0.3685 / 68.66 / 0.0388** |
 | **OmniVRBench Full-71 (Aud.)** | OVRL ↑ / SI-SDR (dB) ↑ / STOI ↑ | — | — | — | — | 2.565 / -13.64 / 0.682 | **2.778 / +1.07 / 0.705** |
 
 ### 2. Archival Sound Films (`6,513` Frames, 1894--1937)
