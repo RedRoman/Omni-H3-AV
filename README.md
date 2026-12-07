@@ -8,6 +8,7 @@ School of Artificial Intelligence, Shanghai Jiao Tong University
 `hzh813009547@gmail.com` &nbsp;·&nbsp; <sup>*</sup>Corresponding author: `liusonghua@sjtu.edu.cn`
 
 [![Project Page](https://img.shields.io/badge/Project%20Page-Interactive%20Demos-1B4F72.svg)](https://redroman.github.io/Omni-H3-AV/)
+[![Hugging Face Weights](https://img.shields.io/badge/Hugging%20Face-Weights-D97706.svg)](https://huggingface.co/RedRoman/Omni-H3-AV)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](pyproject.toml)
 [![CPU Unit Tests](https://img.shields.io/badge/CPU%20Unit%20Tests-Passing-1E644A.svg)](tests/test_omni_h3_av_cpu.py)
