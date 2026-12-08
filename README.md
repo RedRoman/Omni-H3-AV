@@ -7,6 +7,7 @@
 School of Artificial Intelligence, Shanghai Jiao Tong University  
 `hzh813009547@gmail.com` &nbsp;·&nbsp; <sup>*</sup>Corresponding author: `liusonghua@sjtu.edu.cn`
 
+[![arXiv](https://img.shields.io/badge/arXiv-2612.10365-B31B1B.svg)](https://arxiv.org/abs/2612.10365)
 [![Project Page](https://img.shields.io/badge/Project%20Page-Interactive%20Demos-1B4F72.svg)](https://redroman.github.io/Omni-H3-AV/)
 [![Hugging Face Weights](https://img.shields.io/badge/Hugging%20Face-Weights-D97706.svg)](https://huggingface.co/RedRoman/Omni-H3-AV)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -139,7 +140,7 @@ Omni-H3-AV/
 @article{he2026omnih3av,
   title   = {Omni-H3-AV: Scaling Universal Audio-Video Restoration to Infinite Horizons},
   author  = {He, Zihao and Liu, Songhua},
-  journal = {arXiv preprint},
+  journal = {arXiv preprint arXiv:2612.10365},
   year    = {2026}
 }
 ```
