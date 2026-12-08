@@ -8,7 +8,7 @@
       tag: "Music Guard \u00b7 Wax Cylinder",
       lqVid: "media/videos/archival_dickson_1894_lq.mp4",
       oursVid: "media/videos/archival_dickson_1894_ours.mp4",
-      lqAudio: "media/audio/dickson_1894_lq.m4a",
+      lqAudio: "media/audio/dickson_1894_lq_full.m4a",
       note: "<strong>Music Guard preservation:</strong> Keeps continuous solo violin harmonics intact (de-popped Env. 0.997, 2 vs. 25 pops) while removing wax-cylinder hiss and chunk boundary hue jumps (0.80\u00d7 seam ratio).",
     },
     gus_visser_1925: {
