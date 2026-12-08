@@ -418,9 +418,9 @@
           <div id="modernAvPanel" style="display: none;">
             <div class="switch-bar" style="border-bottom: none; padding-bottom: 0; margin-bottom: 14px;">
               <div class="switch-group" id="modernClipTabs">
-                <button class="seg-btn active" type="button" data-clip="037">037 &middot; Close-Up EN</button>
-                <button class="seg-btn" type="button" data-clip="013">013 &middot; Studio ZH</button>
-                <button class="seg-btn" type="button" data-clip="068">068 &middot; Indoor EN</button>
+                <button class="seg-btn active" type="button" data-clip="037">037 &middot; Close-Up ES (AV)</button>
+                <button class="seg-btn" type="button" data-clip="013">013 &middot; Studio ZH (AV)</button>
+                <button class="seg-btn" type="button" data-clip="068">068 &middot; Indoor ZH (AV)</button>
                 <button class="seg-btn" type="button" data-clip="041">041 &middot; Kitten Fur &amp; CJK</button>
                 <button class="seg-btn" type="button" data-clip="053">053 &middot; Bilingual Studio</button>
                 <button class="seg-btn" type="button" data-clip="026">026 &middot; Motion Blur Foliage</button>
@@ -445,10 +445,13 @@
             </div>
 
             <div id="modernAbcWrap" style="display: none;">
-              <div class="switch-group" style="margin-bottom: 10px;" id="modernArmBtns">
-                <button class="seg-btn" type="button" data-arm="lq">Input LQ</button>
-                <button class="seg-btn" type="button" data-arm="omnivr">OmniVR (22B)</button>
-                <button class="seg-btn active" type="button" data-arm="ours">Omni-H3-AV (Ours)</button>
+              <div class="switch-bar" style="border-bottom: none; padding-bottom: 0; margin-bottom: 10px;">
+                <div class="switch-group" id="modernArmBtns">
+                  <button class="seg-btn" type="button" data-arm="lq">Input LQ</button>
+                  <button class="seg-btn" type="button" data-arm="omnivr">OmniVR (22B)</button>
+                  <button class="seg-btn active" type="button" data-arm="ours">Omni-H3-AV (Ours)</button>
+                </div>
+                <span class="case-meta" id="modernAbcMeta">Paired AV &middot; Independent Audio Per Arm</span>
               </div>
               <video class="video-player" id="modernSingleVid" controls playsinline loop preload="metadata"></video>
             </div>

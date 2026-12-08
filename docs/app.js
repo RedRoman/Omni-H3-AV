@@ -463,14 +463,14 @@
   ];
 
   const MODERN_CLIPS = {
-    "037": { hasLqAudio: true, note: "<strong>Clip 037 (Close-Up English Speech):</strong> Paired lip-synchronized restoration lifting visual sharpness and 32 kHz vocal naturalness while eliminating broadband static." },
-    "013": { hasLqAudio: true, note: "<strong>Clip 013 (Holdout-57 Studio Chinese Dialogue):</strong> Recovers fabric weave, natural studio white balance, and clean Mandarin speech formants." },
-    "068": { hasLqAudio: true, note: "<strong>Clip 068 (Holdout-57 Indoor English Speech):</strong> Joint visual deblurring and acoustic denoising with zero phase collapse." },
-    "041": { hasLqAudio: false, note: "<strong>Clip 041 (Kitten Fur &amp; Chinese Subtitles):</strong> Restores crisp two-line CJK strokes and fine fur micro-texture from heavy vertical scratches (restored 32 kHz audio track)." },
-    "053": { hasLqAudio: false, note: "<strong>Clip 053 (Bilingual EN+CJK Studio Portrait):</strong> Removes deep scratches while matching Clean GT warm studio lighting where OmniVR overexposes background fabric." },
-    "026": { hasLqAudio: false, note: "<strong>Clip 026 (Daylight Foliage &amp; Motion Blur):</strong> Recovers crisp tree leaves and neutral daylight sky under heavy camera shake (sharpness 0.824 vs. 0.692 OmniVR)." },
-    "038": { hasLqAudio: false, note: "<strong>Clip 038 (Outdoor Speaker &amp; Dark Fabric):</strong> Anchors faithful dark clothing and grass where OmniVR hallucinates a bright red jacket (IQA 0.477 vs. 0.275)." },
-    "040": { hasLqAudio: false, note: "<strong>Clip 040 (Fine Repeating Stripes):</strong> Anti-clutter excess-gradient hinge prevents both blur and moir\u00e9 aliasing across dense striped patterns (IQA 0.518 vs. 0.432)." },
+    "037": { hasLqAudio: true, note: "<strong>Clip 037 (Close-Up Spanish Speech &middot; Paired AV):</strong> Synchronized lip-accurate audiovisual restoration lifting visual sharpness and 32 kHz Spanish vocal naturalness (OVRL 1.19&rarr;3.02) while eliminating broadband static." },
+    "013": { hasLqAudio: true, note: "<strong>Clip 013 (Holdout-57 Studio Chinese Dialogue &middot; Paired AV):</strong> Recovers fabric weave, natural studio white balance, and clean Mandarin speech formants (OVRL 1.09&rarr;2.90 vs. 2.32 OmniVR)." },
+    "068": { hasLqAudio: true, note: "<strong>Clip 068 (Holdout-57 Indoor Chinese Speech &middot; Paired AV):</strong> Joint visual deblurring and acoustic denoising (OVRL 1.93&rarr;3.01) with zero phase collapse." },
+    "041": { hasLqAudio: false, note: "<strong>Clip 041 (Kitten Fur &amp; Chinese Subtitles &middot; Visual A/B/C):</strong> Restores crisp two-line CJK strokes and fine fur micro-texture from heavy vertical scratches (shared restored 32 kHz audio across arms)." },
+    "053": { hasLqAudio: false, note: "<strong>Clip 053 (Bilingual EN+CJK Studio Portrait &middot; Visual A/B/C):</strong> Removes deep scratches while matching Clean GT warm studio lighting where OmniVR overexposes background fabric (shared restored audio across arms)." },
+    "026": { hasLqAudio: false, note: "<strong>Clip 026 (Daylight Foliage &amp; Motion Blur &middot; Visual A/B/C):</strong> Recovers crisp tree leaves and neutral daylight sky under heavy camera shake (sharpness 0.824 vs. 0.692 OmniVR; shared restored audio)." },
+    "038": { hasLqAudio: false, note: "<strong>Clip 038 (Outdoor Speaker &amp; Dark Fabric &middot; Visual A/B/C):</strong> Anchors faithful dark clothing and grass where OmniVR hallucinates a bright red jacket (IQA 0.477 vs. 0.275; shared restored audio)." },
+    "040": { hasLqAudio: false, note: "<strong>Clip 040 (Fine Repeating Stripes &middot; Visual A/B/C):</strong> Anti-clutter excess-gradient hinge prevents both blur and moir\u00e9 aliasing across dense striped patterns (IQA 0.518 vs. 0.432; shared restored audio)." },
   };
 
   function initModernAndSliders() {
@@ -501,12 +501,18 @@
     const audOursBtn = document.getElementById("modernAudOurs");
     const audLqBtn = document.getElementById("modernAudLq");
     const clipNoteEl = document.getElementById("modernClipNote");
+    const abcMetaEl = document.getElementById("modernAbcMeta");
 
     let clip = "037", mode = "sbs", arm = "ours", sbsAudio = "ours";
 
     const updateSbsAudio = () => {
       const meta = MODERN_CLIPS[clip] || { hasLqAudio: false };
       audLqBtn.disabled = !meta.hasLqAudio;
+      if (abcMetaEl) {
+        abcMetaEl.textContent = meta.hasLqAudio
+          ? "Paired AV \u00b7 Independent Audio Per Arm"
+          : "Visual A/B/C \u00b7 Shared Restored Audio";
+      }
       if (!meta.hasLqAudio && sbsAudio === "lq") sbsAudio = "ours";
       sbsLq.muted = sbsAudio !== "lq";
       sbsOurs.muted = sbsAudio !== "ours";
