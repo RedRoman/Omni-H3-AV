@@ -27,6 +27,14 @@
       lqAudio: "media/audio/great_gabbo_1929_lq.m4a",
       note: "<strong>Optical hiss cleanup &amp; nitrate restoration:</strong> Strips heavy broadband optical static from pure 1929 spoken dialogue (OVRL 1.26&rarr;2.52, +1.26 lift) while repairing scratches and locking costume/skin tones at 0.81\u00d7 seam ratio (vs. 17.25\u00d7 OmniVR).",
     },
+    unaccustomed_1929: {
+      title: "Laurel & Hardy \u2014 Unaccustomed As We Are (1929)",
+      tag: "Speech Route \u00b7 Pure Comedy Dialogue",
+      lqVid: "media/videos/archival_unaccustomed_1929_lq.mp4",
+      oursVid: "media/videos/archival_unaccustomed_1929_ours.mp4",
+      lqAudio: "media/audio/unaccustomed_1929_lq.m4a",
+      note: "<strong>Dialogue de-clicking &amp; daylight colorization:</strong> Removes archival grain and optical clicks (436&rarr;1 impulsive spikes, OVRL 2.28&rarr;2.89, BAK 2.55&rarr;3.96, 0.0% clipping) while preserving sharp tuxedo textures and steady hallway hues at 0.82\u00d7 seam ratio.",
+    },
     street_angel_1937: {
       title: "Street Angel (1937)",
       tag: "Music Guard \u00b7 Singing &amp; Erhu",
