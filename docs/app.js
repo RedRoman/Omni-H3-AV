@@ -11,6 +11,14 @@
       lqAudio: "media/audio/dickson_1894_lq_full.m4a",
       note: "<strong>Music Guard &amp; PhaseLock stability:</strong> Keeps continuous solo violin harmonics intact while removing wax-cylinder hiss and impulsive thumps (de-popped Env. 0.997, 2 vs. 25 pops) and locking garment &amp; brass hues across chunks (0.80\u00d7 seam ratio).",
     },
+    sweet_georgia_1925: {
+      title: "Ben Bernie \u2014 Sweet Georgia Brown (1925)",
+      tag: "Music Guard \u00b7 Phonofilm Jazz",
+      lqVid: "media/videos/archival_sweet_georgia_1925_lq.mp4",
+      oursVid: "media/videos/archival_sweet_georgia_1925_ours.mp4",
+      lqAudio: "media/audio/sweet_georgia_1925_lq.m4a",
+      note: "<strong>Scratch removal &amp; full-band jazz preservation:</strong> Erases pervasive vertical Phonofilm scratches while locking honey-oak floor and curtain hues across 9 chunks (0.65\u00d7 seam ratio, 0.006 color drift) and preserving live brass &amp; piano via Music Guard v2.4 (Env. 0.988, 0.0% clipping).",
+    },
     lambchops_1929: {
       title: "Burns & Allen \u2014 Lambchops (1929)",
       tag: "Speech Route \u00b7 Pure Stage Dialogue",
